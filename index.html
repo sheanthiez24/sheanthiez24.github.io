@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sheanthiez Senthuran — Mechatronics Engineer</title>
+<meta name="description" content="Sheanthiez Senthuran — Mechatronics Engineering (Robotics) student at Humber Polytechnic. Automation, controls and robotics projects; seeking a 12-month co-op from May 2027.">
+<meta property="og:title" content="Sheanthiez Senthuran — Mechatronics Engineering Portfolio">
+<meta property="og:description" content="Automation, controls and robotics projects. Seeking a 12-month co-op from May 2027.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a0c10">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230a0c10'/%3E%3Ctext x='32' y='42' font-family='Arial' font-weight='700' font-size='28' fill='%235cc8ff' text-anchor='middle'%3ESS%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* One dark palette in every theme: graphite CAD viewport, blueprint cyan signal, PLC green for "energized". */
+:root{color-scheme:dark;--bg:#0a0c10;--bg2:#0f1218;--panel:#131720;--ink:#e9edf3;--mute:#8b94a3;--dim:#4a5260;--line:#1f2530;--acc:#5cc8ff;--on:#3ddc84}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;margin:0;line-height:1.05;letter-spacing:-.02em}
+a{color:inherit}.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#boot{position:fixed;inset:0;z-index:200;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .7s ease,visibility .7s}
+#boot.done{opacity:0;visibility:hidden}
+.bt{width:min(420px,86vw);font:13px/1.9 "JetBrains Mono",monospace;color:var(--mute)}
+.bt .l{opacity:0;animation:bl .3s forwards}.bt .l b{color:var(--on);font-weight:500}
+@keyframes bl{to{opacity:1}}
+.bbar{height:2px;background:var(--line);margin-top:18px;overflow:hidden}.bbar i{display:block;height:100%;width:0;background:var(--acc);transition:width .25s}
+.bn{font:600 15px 'Inter Tight',sans-serif;color:var(--ink);text-align:center;letter-spacing:.01em}.bt{width:200px}
+</style>
+<div id="boot" aria-hidden="true"><div class="bt"><div class="bn">Sheanthiez Senthuran</div><div class="bbar"><i id="bbar"></i></div></div></div>
+
+<style>
+#cur,#cur2{position:fixed;left:0;top:0;pointer-events:none;z-index:150;display:none}
+#cur{width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid #ffffff70;border-radius:50%;transition:width .25s,height .25s,margin .25s,border-color .25s}
+#cur::before,#cur::after{content:"";position:absolute;background:#ffffff70;left:50%;top:50%}
+#cur::before{width:1px;height:10px;margin:-5px 0 0 0}#cur::after{width:10px;height:1px;margin:0 0 0 -5px}
+#cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;border-color:var(--acc)}
+#cur2{width:4px;height:4px;margin:-2px 0 0 -2px;background:var(--acc);border-radius:50%}
+@media (hover:hover) and (pointer:fine){#cur,#cur2{display:block}body.cc,body.cc a,body.cc button{cursor:none}}
+nav{position:fixed;inset:0 0 auto 0;z-index:60;padding-top:env(safe-area-inset-top);transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+nav.solid{background:#0a0c10d9;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 15px "Inter Tight",sans-serif;flex:none}
+.logo img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid var(--line)}
+.links{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}.links::-webkit-scrollbar{display:none}
+.links a{flex:none;text-decoration:none;font:500 14px Inter,sans-serif;color:var(--mute);padding:10px 12px;transition:color .2s}
+.links a:hover,.links a.on{color:var(--ink)}.links a.on{box-shadow:inset 0 -1px 0 var(--ink)}
+.prog{position:absolute;left:0;bottom:-1px;height:1px;background:var(--acc);width:0}
+@media(max-width:760px){.logo span{display:none}}
+</style>
+<nav id="nav"><div class="wrap"><a class="logo" href="#top"><img class="pfp" alt="" src="assets/me-2.jpg"><span>Sheanthiez Senthuran</span></a><div class="links" id="links"><a href="#story">Me</a><a href="#work">Projects</a><a href="#focus">Focus</a><a href="#career">Experience</a><a href="#skills">Skills</a><a href="#posts">Posts</a><a href="#docs">Files</a><a href="#contact">Contact</a></div></div><div class="prog" id="prog"></div></nav>
+
+<style>
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 58%,#16202d 0%,var(--bg) 70%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff09 1px,transparent 1px),linear-gradient(90deg,#ffffff09 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse 60% 55% at 50% 60%,#000 25%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 60% 55% at 50% 60%,#000 25%,transparent 75%)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hx{position:absolute;inset:0;pointer-events:none}
+.hx .wrap{height:100%;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;padding-top:40px}
+.op{justify-self:end;width:clamp(240px,24vw,340px);perspective:900px;pointer-events:auto}
+.opi{position:relative;transform-style:preserve-3d;animation:fl 6s ease-in-out infinite;transition:transform .4s ease-out}
+@keyframes fl{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.opf{position:relative;aspect-ratio:4/5;overflow:hidden;background:#0f141c;border:1px solid #5cc8ff33;box-shadow:0 30px 80px -30px #000,0 0 0 1px #0a0c10}
+.opf img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.opf .base{filter:grayscale(1) contrast(1.6) brightness(.55) sepia(1) hue-rotate(160deg) saturate(2.2);opacity:.9}
+.opf .col{clip-path:inset(0 0 100% 0);filter:saturate(.9) contrast(1.03)}
+.ready .opf .col{animation:rev 2.2s .6s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes rev{to{clip-path:inset(0 0 0 0)}}
+.opf .grid{position:absolute;inset:0;background-image:linear-gradient(#5cc8ff22 1px,transparent 1px),linear-gradient(90deg,#5cc8ff22 1px,transparent 1px);background-size:22px 22px;mix-blend-mode:screen;opacity:1;transition:opacity 1.2s}
+.ready .opf .grid{animation:gfade 1s 2.6s forwards}@keyframes gfade{to{opacity:.12}}
+.opf .scan{position:absolute;left:0;right:0;top:0;height:2px;background:var(--acc);box-shadow:0 0 18px 4px #5cc8ff88;opacity:0}
+.ready .opf .scan{animation:scan 2.2s .6s cubic-bezier(.6,0,.2,1),scan2 7s 4s linear infinite}
+@keyframes scan{0%{top:0;opacity:1}99%{opacity:1}100%{top:100%;opacity:0}}
+@keyframes scan2{0%{top:-2%;opacity:0}3%{opacity:.8}30%{top:102%;opacity:.8}31%,100%{opacity:0;top:102%}}
+.op .cn{position:absolute;width:16px;height:16px;border:solid var(--acc);transform:translateZ(30px)}
+.op .cn.a{left:-10px;top:-10px;border-width:1px 0 0 1px}.op .cn.b{right:-10px;top:-10px;border-width:1px 1px 0 0}.op .cn.c{left:-10px;bottom:22px;border-width:0 0 1px 1px}.op .cn.d{right:-10px;bottom:22px;border-width:0 1px 1px 0}
+.optag{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:10px;transform:translateZ(20px)}
+.optag #opst{color:var(--acc)}.optag #opst.ok{color:var(--on)}
+.hl .hi{font:500 clamp(16px,1.6vw,20px) "Inter Tight",sans-serif;color:var(--mute);margin:0 0 10px}
+.hl h1{font-size:clamp(44px,6.4vw,92px);font-weight:600;letter-spacing:-.035em;line-height:.95}
+.hl h1 span{display:block}
+.hl h1 .s2{color:#7d8696}
+.hr{margin-top:28px;width:min(100%,520px)}
+.hr .a{font:500 clamp(16px,1.6vw,20px) "Inter Tight",sans-serif;color:var(--mute);margin:0 0 4px}
+.rot{position:relative;height:clamp(38px,4.1vw,60px);overflow:hidden;margin-top:6px}
+.hsub{font:600 clamp(18px,1.6vw,22px) 'Inter Tight',sans-serif;color:var(--ink);margin:22px 0 0}
+.hdesc{font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:#aab3c0;max-width:32em;margin:12px 0 0}
+button.hb{background:none;cursor:pointer}
+.fdesc{margin:8px 0 0;max-width:31em;font-size:clamp(15px,1.25vw,17px);line-height:1.55;color:#aab3c0;min-height:4.7em;transition:opacity .4s ease,transform .4s ease}
+.fdesc.off{opacity:0;transform:translateY(6px)}
+.hcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;pointer-events:auto}
+.hb{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid #ffffff40;color:var(--ink);transition:background .25s,color .25s,border-color .25s}
+.hb:hover{border-color:var(--ink)}
+.hb.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}.hb.p:hover{background:transparent;color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;min-height:38px;pointer-events:auto}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 12px 7px 9px;border:1px solid #ffffff1f;background:#ffffff0a;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font:500 14px Inter,sans-serif;color:var(--ink);opacity:0;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease}
+.chip.in{opacity:1;transform:none}
+.chip svg{width:18px;height:18px;flex:none;stroke:var(--acc);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.rot span{position:absolute;left:0;top:0;white-space:nowrap;font:600 clamp(28px,3.3vw,50px)/1.1 "Inter Tight",sans-serif;letter-spacing:-.035em;color:var(--ink);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.7,.2,1),filter .5s ease}
+.rot span.off{opacity:0;transform:translateY(18px);filter:blur(6px)}
+.ftabs{display:flex;gap:4px;margin:14px 0 0;pointer-events:auto;flex-wrap:wrap}
+.ftabs button{position:relative;background:none;border:0;padding:10px 12px 12px;font:500 13px Inter,sans-serif;color:var(--mute);cursor:pointer;transition:color .3s}
+.ftabs button:first-child{padding-left:0}
+.ftabs button::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:#ffffff1a}
+.ftabs button:first-child::after{left:0}
+.ftabs button i{position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--acc);transform:scaleX(0);transform-origin:left}
+.ftabs button:first-child i{left:0}
+.ftabs button.on{color:var(--ink)}
+
+.hud{position:absolute;left:clamp(18px,4vw,40px);bottom:28px;font:13px/1.8 Inter,sans-serif;color:var(--mute);pointer-events:none}
+.hud b{color:var(--on);font-weight:500}
+.io{display:flex;gap:6px;margin-top:6px}.io i{width:8px;height:8px;border-radius:50%;background:var(--dim);transition:background .2s,box-shadow .2s}.io i.on{background:var(--on);box-shadow:0 0 8px var(--on)}
+.cue{position:absolute;right:clamp(18px,4vw,40px);bottom:28px;font:13px Inter,sans-serif;color:var(--mute);display:flex;align-items:center;gap:10px}
+.cue i{width:1px;height:40px;background:linear-gradient(var(--acc),transparent);animation:cue 1.8s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.hin{opacity:0;transform:translateY(30px);transition:opacity 1.2s cubic-bezier(.2,.7,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ready .hin{opacity:1;transform:none}.ready .d1{transition-delay:.15s}.ready .d2{transition-delay:.3s}
+@media(max-width:860px){.op{position:absolute;right:clamp(18px,4vw,40px);bottom:calc(40px + 6vh);width:34vw;max-width:170px;z-index:2}.optag{font-size:9px}.hero{height:auto;min-height:100svh}.hx{position:relative;pointer-events:auto}.hx .wrap{grid-template-columns:1fr;align-content:start;gap:20px;padding-top:110px;padding-bottom:52vh}#gl{top:auto;height:56vh;bottom:40px}.cue{display:none}}
+</style>
+<header class="hero" id="top">
+<canvas id="gl" aria-label="3D model of a robotic arm" role="img"></canvas>
+<div class="hx"><div class="wrap">
+<div class="hl"><div class="hin"><p class="hi">Hello, I'm</p><h1><span>Sheanthiez</span><span class="s2">Senthuran</span></h1></div>
+<div class="hr hin d1"><p class="hsub">Mechatronics Engineering student at Humber Polytechnic</p>
+<p class="hdesc">I designed the control wiring and programmed the Schneider Zelio ladder logic for a pneumatic box erector. I'm seeking a 12-month automation or controls co-op starting May 2027, and I'm open to relocation.</p>
+<div class="hcta"><a class="hb p" href="#work">View projects</a><button type="button" class="hb" id="cvbtn">View résumé</button></div></div></div></div>
+
+</div></div>
+<div class="hud hin d2"><div><b>●</b> Live simulation — robotic laser-marking cell · <span id="cnt">0042</span> parts produced</div><div>Seeking a 12-month co-op · Summer 2027 · Open to relocation</div></div>
+<div class="cue hin d2"><i></i>Scroll</div>
+</header>
+
+<style>
+.story{position:relative;height:460vh;padding:0;background:#000}
+.stg{position:sticky;top:0;height:100vh;overflow:hidden;background:#000}
+.si{position:absolute;inset:0;overflow:hidden;will-change:transform,clip-path}
+.si img{width:100%;height:100%;object-fit:cover;display:block;filter:blur(2.5px);transform:scale(1.04)}
+.si.a{transform:scale(.52);border-radius:28px;overflow:hidden}
+.si.a img{object-position:50% 38%;filter:none;transform:none;image-rendering:auto}
+.si.b{transform:translateY(108%)}
+.si.b img{object-position:50% 30%}
+.shd{position:absolute;inset:0;background:linear-gradient(180deg,#0000 30%,#000c 88%),linear-gradient(90deg,#000a,#0000 60%);opacity:0;pointer-events:none}
+.stx{position:absolute;left:clamp(18px,6vw,90px);right:clamp(18px,6vw,90px);bottom:clamp(60px,12vh,140px);max-width:820px;opacity:0;transform:translateY(30px);will-change:opacity,transform}
+.stx .k{font:600 15px Inter,sans-serif;color:var(--acc);margin:0 0 14px}
+.stx h2{font-size:clamp(38px,6.4vw,96px);line-height:1;letter-spacing:-.04em;margin:0;font-weight:700}
+.stx h2 em{color:#ffffffb3}
+.stx p{font-size:clamp(17px,1.6vw,22px);line-height:1.5;color:#ffffffcc;margin:18px 0 0;max-width:34em}
+.stx .fx{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px}
+.stx .fx b{display:block;font:700 clamp(24px,2.6vw,36px) "Inter Tight",sans-serif;color:#fff}
+.stx .fx span{font-size:14px;color:#ffffffa6}
+.stx .ewb{display:flex;align-items:center;gap:12px}
+.stx .ewb img{width:48px;height:48px;border-radius:8px;display:block;background:#fff}
+.t0{left:0;right:0;bottom:auto;top:50%;max-width:none;text-align:center;transform:translateY(-50%)}
+.t0 h2{font-size:clamp(44px,8vw,120px)}
+.sbar{position:absolute;left:50%;bottom:22px;translate:-50% 0;width:120px;height:2px;background:#ffffff26;z-index:3}
+.sbar i{display:block;height:100%;width:0;background:#fff}
+@media (prefers-reduced-motion:reduce){.story{height:auto}.stg{position:relative;height:auto}.si{position:relative;transform:none!important;height:80svh;border-radius:0!important}.stx{position:relative;opacity:1!important;transform:none!important;padding:40px 0;left:auto;right:auto;margin:0 20px}.shd,.sbar{display:none}}
+</style>
+<section class="story" id="story" aria-label="About Sheanthiez">
+<div class="stg" id="stg">
+<div class="si a" id="siA"><img src="assets/me-1-hd.jpg" alt="Sheanthiez working on a laptop" loading="lazy"></div>
+<div class="si b" id="siB"><img src="assets/me-3.jpg" alt="Sheanthiez in a navy suit" loading="lazy"></div>
+<div class="shd" id="shd"></div>
+<div class="stx t0" id="t0"><h2>Meet Shean.</h2></div>
+<div class="stx" id="t1"><p class="k">Mechatronics Engineering · Robotics</p><h2>Student by day.<br><em>Builder every day.</em></h2><p>Third-year B.Eng. student at Humber Polytechnic. Every term I take a machine from CAD to a wired, working prototype.</p></div>
+<div class="stx" id="t2"><p class="k">Proven results</p><h2>Strong in class.<br><em>Proven on the job.</em></h2><div class="fx"><div><b>3.5 / 4.0</b><span>GPA · 82.4% average</span></div><div><b>Dean's Honour List</b><span>Humber Polytechnic</span></div><div><b>4 years</b><span>paid work experience</span></div><div class="ewb"><img src="assets/logos/ewb.jpg" alt="Engineers Without Borders Humber logo"><div><b>VP</b><span>Engineers Without Borders Humber</span></div></div></div></div>
+<div class="stx" id="t3"><p class="k">Ready for Summer 2027</p><h2>Looking for a<br><em>12-month co-op.</em></h2><p>Automation, controls or robotics. Safety-trained, used to working from blueprints, open to relocating. Here's what I've built.</p></div>
+<div class="sbar"><i id="sbar"></i></div>
+</div>
+</section>
+
+
+
+
+
+
+
+<style>
+.work{padding:0;background:var(--bg)}
+.whead{padding:clamp(80px,12vw,150px) 0 30px}
+.whead p{color:var(--mute);max-width:36em;margin:0}
+.hs{position:relative;padding-bottom:20px}
+.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fc{background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;transition:border-color .4s}
+.fc:hover{border-color:#5cc8ff55}
+.fim{position:relative;display:block;padding:0;border:0;background:#000;aspect-ratio:4/3;overflow:hidden;cursor:zoom-in}
+.fim img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.fc:hover .fim img{transform:scale(1.04)}
+.fim .n{position:absolute;left:12px;top:12px;font:500 13px Inter,sans-serif;background:#0a0c10cc;color:var(--ink);padding:5px 9px}
+.fx2{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.fx2 .no{font:600 13px Inter,sans-serif;color:var(--acc)}
+.fx2 .mt{font-size:13px;color:var(--mute)}
+.fx2 h3{font-size:21px;font-weight:600}
+.fx2 p{margin:0;color:var(--mute);font-size:15px}
+.fx2 ul{margin:0;padding-left:16px;color:var(--mute);font-size:14px}.fx2 li{margin:0 0 6px}
+.fx2 .tl2{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;font-size:13px}
+.fx2 .tl2 b{display:block;font:600 13px Inter,sans-serif;color:var(--ink);margin-bottom:4px}
+.fx2 .vb{align-self:flex-start;background:none;border:1px solid var(--line);color:var(--ink);font:500 14px Inter,sans-serif;padding:10px 14px;cursor:pointer}
+.fx2 .vb:hover{border-color:var(--acc);color:var(--acc)}
+@media(max-width:1000px){.feat{grid-template-columns:1fr}.fim{aspect-ratio:16/10}}
+.track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 clamp(18px,4vw,40px);padding:10px clamp(18px,4vw,40px) 26px;scrollbar-width:none;cursor:grab;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.track.drag{cursor:grabbing;scroll-snap-type:none}.track.drag *{pointer-events:none}
+.track>.pc{scroll-snap-align:start}
+.cnav{display:flex;align-items:center;gap:18px}
+.cnav .hlab{position:static;flex:none}
+.cnav .hbar{position:static;flex:1;height:2px;background:var(--line)}
+.ar{flex:none;width:48px;height:48px;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;cursor:pointer;transition:border-color .2s,background .2s}
+.ar:hover{border-color:var(--ink);background:#ffffff0a}
+.pc{flex:none;width:min(70vw,900px);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;background:var(--panel);border:1px solid var(--line);padding:22px;align-items:stretch;transition:border-color .4s}
+.pc:hover{border-color:#5cc8ff55}
+.pc .im{position:relative;display:block;padding:0;border:0;background:#000;overflow:hidden;cursor:zoom-in;min-height:300px}
+.pc .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter .6s;filter:saturate(.8)}
+.pc:hover .im img{transform:scale(1.05);filter:none}
+.pc .im .n{position:absolute;left:12px;top:12px;font:500 13px Inter,sans-serif;background:#0a0c10cc;color:var(--ink);padding:5px 9px}
+.pc .tx{display:flex;flex-direction:column;gap:12px;padding:6px 6px 6px 0}
+.pc .no{font:600 14px Inter,sans-serif;color:var(--acc)}
+.pc h3{font-size:clamp(22px,2.2vw,28px);font-weight:600}
+.pc .mt{font:13px/1.6 Inter,sans-serif;color:var(--mute)}
+.pc p{margin:0;color:var(--mute);font-size:15px}
+.pc ul{margin:0;padding-left:16px;color:var(--mute);font-size:14px}.pc li{margin:0 0 6px}
+.pc .tl2{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;font-size:13px}
+.pc .tl2 b{display:block;font:600 13px Inter,sans-serif;color:var(--ink);margin-bottom:4px}
+.pc .vb{align-self:flex-start;background:none;border:1px solid var(--line);color:var(--ink);font:500 14px Inter,sans-serif;padding:10px 14px;cursor:pointer;transition:border-color .3s,color .3s}
+.pc .vb:hover{border-color:var(--acc);color:var(--acc)}
+.hbar i{display:block;height:100%;width:0;background:var(--acc)}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:0 0 clamp(80px,12vw,150px)}
+.more>div{background:var(--bg);padding:26px;transition:background .3s;display:flex;flex-direction:column}
+.mi{display:block;width:calc(100% + 52px);margin:-26px -26px 20px;padding:0;border:0;background:#000;aspect-ratio:16/10;overflow:hidden;cursor:zoom-in}
+.mi img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.more>div:hover .mi img{transform:scale(1.04)}
+.more>div:hover{background:var(--panel)}
+.more .mt{font:500 13px Inter,sans-serif;color:var(--acc);margin-bottom:10px}
+.more h3{font-size:19px;font-weight:600;margin-bottom:8px}
+.more p{margin:0;color:var(--mute);font-size:15px}
+.subk{font:600 14px Inter,sans-serif;color:var(--mute);margin:60px 0 16px}
+@media(max-width:860px){.pc{width:86vw;grid-template-columns:1fr;padding:14px}.track{gap:14px}.pc .im{min-height:0;aspect-ratio:16/10}}
+</style>
+<section class="work" id="work">
+<div class="wrap whead"><p class="kick rv">01 — Projects</p><h2 class="rv">Selected projects</h2><p class="rv">Three featured builds first, with my own role on each team project. More projects follow in the carousel. Select any image to open its photos, CAD, motion studies, drawings and reports.</p></div>
+<div class="wrap"><div class="feat" id="feat"></div><p class="subk rv" style="margin:64px 0 18px">More projects</p></div>
+<div class="hs" id="hs"><div class="track" id="track" tabindex="0" aria-label="Projects, swipe or use the arrows"></div><div class="wrap cnav"><div class="hlab" id="hlab">01 / 10</div><div class="hbar"><i id="hbar"></i></div><button type="button" class="ar" id="prv" aria-label="Previous project">←</button><button type="button" class="ar" id="nxt" aria-label="Next project">→</button></div></div>
+</section>
+
+<style>
+.career{background:var(--bg2)}
+.tl{position:relative;margin-top:20px}
+.tl .ln{position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.tl .fl{position:absolute;left:50%;top:0;width:1px;height:0;background:linear-gradient(var(--acc),var(--on))}
+.tl .fl::after{content:"";position:absolute;left:-5px;bottom:-5px;width:11px;height:11px;border-radius:50%;background:var(--on);box-shadow:0 0 0 4px #3ddc8433,0 0 20px var(--on)}
+.job{display:grid;grid-template-columns:1fr 120px 1fr;gap:0 40px;padding:44px 0;align-items:start}
+.job .r h3{font-size:clamp(20px,2.2vw,26px);font-weight:600}
+.job .r .co{color:var(--acc);font:500 14px/1.6 Inter,sans-serif;margin-top:8px}
+.job .yr{text-align:center;font:600 clamp(26px,2.6vw,34px) "Inter Tight",sans-serif;color:var(--ink);background:var(--bg2);position:relative;z-index:1;padding:4px 0}
+.job .yr span{display:block;font:13px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.job ul{margin:0;padding-left:18px;color:var(--mute)}.job li{margin:0 0 8px}
+.job .r{text-align:right}
+.jl{width:52px;height:52px;border-radius:10px;display:block;margin:0 0 14px auto;background:#fff;object-fit:contain}
+@media(max-width:860px){.jl{margin-left:0}}
+@media(max-width:860px){.tl .ln,.tl .fl{left:7px}.job{grid-template-columns:1fr;padding:28px 0 28px 34px;gap:10px}.job .r{text-align:left}.job .yr{text-align:left;background:none;font-size:24px}}
+</style>
+<section class="career" id="career"><div class="wrap">
+<p class="kick rv">02 — Experience</p>
+<h2 class="rv">Experience</h2>
+<div class="tl" id="tl"><div class="ln"></div><div class="fl" id="fl"></div><div id="jobs"></div></div>
+</div></section>
+
+<style>.focus{border-top:1px solid var(--line)}.focus .chips,.focus .ftabs{pointer-events:auto}</style>
+<section class="focus" id="focus"><div class="wrap">
+<p class="kick rv">03 — Focus areas</p>
+<div class="rv"><h2 style="margin-bottom:6px">What I can do for your team</h2>
+<div class="ftabs" id="ftabs" role="tablist"></div>
+<div class="rot" id="rot"><span id="fw">Industrial Automation</span></div>
+<p class="fdesc" id="fdesc" aria-live="polite"></p><div class="chips" id="chips"></div>
+</div>
+</div></section>
+
+<style>
+.skills{background:var(--bg2)}
+.lad{position:relative;border-left:2px solid var(--dim);border-right:2px solid var(--dim);padding:6px 0;margin-top:10px}
+.lad.pw{border-left-color:var(--on)}
+.rung{display:grid;grid-template-columns:minmax(0,1fr);padding:22px 0;position:relative}
+.rung+.rung{border-top:1px dashed var(--line)}
+.rl{display:flex;align-items:center;height:34px;position:relative}
+.w{flex:1;height:2px;background:var(--dim);position:relative;overflow:hidden}
+.w i{position:absolute;inset:0;background:var(--on);transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.6,0,.2,1)}
+.ct,.cl{flex:none;font:500 13px "JetBrains Mono",monospace;color:var(--mute);position:relative;display:flex;align-items:center;justify-content:center;width:56px;height:34px;transition:color .3s}
+.ct::before,.ct::after{content:"";position:absolute;top:6px;bottom:6px;width:2px;background:currentColor}
+.ct::before{left:18px}.ct::after{right:18px}
+.cl::before{content:"(\00a0\00a0\00a0)";font-size:22px;line-height:1}
+.ct small,.cl small{display:none;position:absolute;top:-16px;font-size:11px;color:var(--mute);white-space:nowrap}
+.rung.on .w i{transform:scaleX(1)}.rung.on .ct,.rung.on .cl{color:var(--on)}
+.rung.on .w:nth-child(3) i{transition-delay:.35s}.rung.on .w:nth-child(5) i{transition-delay:.7s}.rung.on .cl{transition-delay:.9s}
+.rt{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;padding:14px 22px 0}
+.rt b{font:600 18px "Inter Tight",sans-serif}
+.rt span{color:var(--mute)}
+.leg{display:flex;flex-wrap:wrap;gap:18px;font:12px "JetBrains Mono",monospace;color:var(--mute);margin-bottom:10px}
+.leg i{display:inline-block;width:10px;height:2px;background:var(--on);vertical-align:middle;margin-right:6px}
+@media(max-width:700px){.rt{grid-template-columns:1fr;gap:4px;padding:12px 14px 0}.ct,.cl{width:44px}.ct::before{left:13px}.ct::after{right:13px}}
+</style>
+<section class="skills" id="skills"><div class="wrap">
+<p class="kick rv">04 — Skills</p>
+<h2 class="rv">Technical skills</h2>
+<div class="lad" id="lad"></div>
+</div></section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.post{background:var(--bg);padding:26px;display:flex;flex-direction:column;gap:12px;transition:background .3s}
+.post:hover{background:var(--panel)}
+.ph2{display:flex;align-items:center;gap:12px}
+.ph2 img,.ph2 .av{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none}
+.ph2 .av{background:var(--line);display:grid;place-items:center;font:600 14px Inter,sans-serif;color:var(--mute)}
+.ph2 b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.ph2 span{font:13px Inter,sans-serif;color:var(--mute)}
+.post h3{font-size:19px;font-weight:600;line-height:1.25}
+.post p{margin:0;color:var(--mute);font-size:15px}
+.post .st{margin-top:auto;border-top:1px solid var(--line);padding-top:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:13px Inter,sans-serif;color:var(--mute)}
+.post a{color:var(--acc);text-decoration:none}.post a:hover{text-decoration:underline}
+.lk{display:inline-block;margin-top:28px;font:500 15px Inter,sans-serif;color:var(--acc);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+</style>
+<section id="posts"><div class="wrap">
+<p class="kick rv">05 — LinkedIn</p>
+<h2 class="rv">Recent activity</h2>
+<div class="pgrid rv" id="pg"></div>
+<a class="lk rv" href="https://www.linkedin.com/in/sheanthiez/recent-activity/all/" target="_blank" rel="noopener">See all activity on LinkedIn →</a>
+</div></section>
+
+<style>
+.files{background:var(--bg2)}
+.fg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px)}
+.doc{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 0;border:0;border-top:1px solid var(--line);background:none;width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.doc:last-child{border-bottom:1px solid var(--line)}
+.doc img{width:76px;height:58px;object-fit:cover;object-position:top;background:#fff}
+.doc b{display:block;font-weight:600}.doc span{font-size:14px;color:var(--mute)}
+.doc em{font:normal 500 14px Inter,sans-serif;color:var(--acc);transition:transform .3s}
+.doc:hover em{transform:translateX(5px)}.doc:hover b{color:var(--acc)}
+.ed>div{padding:20px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px}
+.ed>div:last-child{border-bottom:1px solid var(--line)}
+.ed h3{font-size:19px;font-weight:600}.ed .co{color:var(--mute);font-size:15px;grid-column:1}
+.ed .dt{grid-row:1;grid-column:2;font:13px Inter,sans-serif;color:var(--mute);padding-top:5px;white-space:nowrap}
+.ed p{grid-column:1/-1;margin:6px 0 0;color:var(--mute);font-size:15px}
+.ed .org{grid-template-columns:48px minmax(0,1fr) auto;column-gap:16px}
+.ed .org img{width:48px;height:48px;grid-row:1/3}.ed .org .co{grid-column:2}.ed .org .dt{grid-column:3}.ed .org p{grid-column:2/-1}
+@media(max-width:860px){.fg{grid-template-columns:1fr}}
+@media(max-width:520px){.doc{grid-template-columns:60px minmax(0,1fr)}.doc img{width:60px;height:46px}.doc em{display:none}.ed>div{grid-template-columns:1fr}.ed .dt{grid-row:auto;grid-column:1;padding:0}.ed .org{grid-template-columns:44px minmax(0,1fr)}.ed .org .dt{grid-column:2}}
+</style>
+<section class="files" id="docs"><div class="wrap">
+<p class="kick rv">06 — Documents &amp; education</p>
+<h2 class="rv">Documents &amp; education</h2>
+<div class="fg">
+<div class="rv" id="dl"></div>
+<div class="ed rv">
+<div class="org"><img src="assets/logos/humber.png" alt="Humber Polytechnic logo"><h3>B.Eng. (Hons) Mechatronics Engineering — Robotics</h3><div class="co">Humber Polytechnic / University of Guelph-Humber</div><div class="dt">Expected 2029</div><p>GPA 3.5/4.0 (82.4%), Dean's Honour List. Microcontrollers, Fluid Power, Circuits, Instrumentation, Numerical Methods, Electric Motors, System Modeling, Power Transmission, Intro to AI. Next: PLCs &amp; Control Systems.</p></div>
+<div><h3>Diploma, Information Systems</h3><div class="co">Esoft Metro Campus, Sri Lanka</div><div class="dt">2021–2022</div></div>
+<div class="org"><img src="assets/logos/ewb.jpg" alt="Engineers Without Borders Humber logo"><h3>Vice President, Communications &amp; Media</h3><div class="co">Engineers Without Borders — Humber Chapter</div><div class="dt">Dec 2026 – present</div></div>
+<div><h3>BramHacks 2025 hackathon</h3><div class="co">Team competitor · Brampton, ON</div><div class="dt">Nov 2025</div></div>
+<div><h3>Varsity athlete</h3><div class="co">University Cricket (2025) · University Soccer (2026)</div></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.contact{padding-bottom:calc(40px + env(safe-area-inset-bottom));overflow:hidden}
+.contact h2{font-size:clamp(44px,7vw,104px);line-height:.95;letter-spacing:-.04em;margin-bottom:48px}
+.csub{color:var(--mute);font-size:18px;max-width:34em;margin:-20px 0 40px}
+.cg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
+@media(max-width:1000px) and (min-width:761px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}.cg>*:nth-child(3){border-left:0;padding-left:0}.cg>*:nth-child(n+3){border-top:1px solid var(--line)}}
+.cg>*{padding:26px 20px 26px 0;text-decoration:none;color:inherit;background:none;border:0;text-align:left;font:inherit;cursor:pointer;display:block}
+.cg>*+*{border-left:1px solid var(--line);padding-left:20px}
+.cg small{display:block;font:500 13px Inter,sans-serif;color:var(--acc);margin-bottom:8px}
+.cg b{font:500 clamp(17px,1.8vw,21px) "Inter Tight",sans-serif;overflow-wrap:anywhere;transition:color .25s}
+.cg a:hover b,.cg button:hover b{color:var(--acc)}
+.ft{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:80px;padding-top:20px;border-top:1px solid var(--line);font:12px "JetBrains Mono",monospace;color:var(--dim)}
+@media(max-width:760px){.cg{grid-template-columns:1fr}.cg>*+*{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+</style>
+<section class="contact" id="contact"><div class="wrap">
+<p class="kick rv">07 — Contact</p>
+<h2 class="rv">Hiring a co-op<br><em>for Summer 2027?</em></h2>
+<p class="rv csub">I'm available for a 12-month placement in automation, controls, robotics or energy, and open to relocation. I usually reply within a day.</p>
+<div class="cg rv"><a href="mailto:sheanthiezs@gmail.com"><small>Email</small><b>sheanthiezs@gmail.com</b></a><a href="tel:+14166694381"><small>Phone</small><b>+1 416-669-4381</b></a><a href="https://www.linkedin.com/in/sheanthiez/" target="_blank" rel="noopener"><small>LinkedIn</small><b>in/sheanthiez ↗</b></a><a href="assets/Sheanthiez_Senthuran_Resume.pdf" download><small>Résumé</small><b>Download PDF ↓</b></a></div>
+<div class="ft"><span>© <span id="yr">2026</span> Sheanthiez Senthuran · Toronto, Ontario</span><span>Mechatronics Engineering · Robotics</span></div>
+</div></section>
+
+<style>
+.lb{position:fixed;inset:0;z-index:100;background:#0b0d10;display:none;flex-direction:column;color:#fff;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.lb.open{display:flex;animation:fade .25s both}
+.lb .bar{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 20px}
+.lb .ti{flex:1;font:700 16px Manrope,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb .ct{font-size:14px;opacity:.7;flex:none}
+.lb button{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid #ffffff33;background:#ffffff12;color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center}
+.lb button:hover{background:#ffffff26}
+.lb .st{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:8px 64px;min-height:0;touch-action:pan-y}
+.lb .st img,.lb .st video{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px;background:#fff;animation:fade .3s both}
+.lb .pv,.lb .nx{position:absolute;top:50%;translate:0 -50%}
+.lb .pv{left:12px}.lb .nx{right:12px}
+.lb .cap{text-align:center;padding:10px 20px 16px;font-size:15px;opacity:.85;min-height:3em}
+.lb .zoomed{max-width:none!important;max-height:none!important;width:200%;cursor:zoom-out}
+.lb .st.zm{overflow:auto;display:block;padding:8px}
+@media(max-width:600px){.lb .st{padding:8px}.lb .pv,.lb .nx{top:auto;bottom:calc(10px + env(safe-area-inset-bottom));translate:none}.lb .cap{padding:10px 64px 16px}}
+
+.lb .st img,.lb .st video{border-radius:0}
+.lb button{border-radius:0}
+@keyframes fade{from{opacity:0}}
+
+.lb .st img,.lb .st video{border-radius:0}.lb button{border-radius:0}
+@keyframes fade{from{opacity:0}}
+</style>
+<style>
+.cv{position:fixed;inset:0;z-index:120;background:#0b0d10ee;display:none;overflow:auto;padding:calc(20px + env(safe-area-inset-top)) 16px 40px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.cv.open{display:block;animation:fade .25s both}
+.cvp{max-width:820px;margin:0 auto;background:#fff;color:#111;padding:clamp(24px,5vw,56px);font:14.5px/1.5 Inter,sans-serif;position:relative}
+.cvp h2{font:700 30px "Inter Tight",sans-serif;color:#111;margin:0;letter-spacing:-.02em}
+.cvp .cvc{color:#444;margin:6px 0 18px;font-size:13.5px}
+.cvp h4{font:700 12.5px Inter,sans-serif;letter-spacing:.06em;color:#1b3fa6;border-bottom:1px solid #d6dbe4;padding-bottom:4px;margin:20px 0 8px}
+.cvp .rw{display:flex;justify-content:space-between;gap:12px;font-weight:600;margin-top:8px}
+.cvp .rw span{font-weight:400;color:#555;white-space:nowrap}
+.cvp ul{margin:4px 0 0;padding-left:18px}.cvp li{margin:2px 0}
+.cvp .sub{color:#555;font-style:italic}
+.cvx{position:sticky;top:0;float:right;margin:-10px -10px 0 8px;width:44px;height:44px;border:1px solid #ccd;background:#fff;color:#111;font:400 26px/1 Inter,sans-serif;cursor:pointer}
+.cvn{max-width:820px;margin:16px auto 0;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.cvd{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:#fff;color:#111;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid #fff}
+.cvd+.cvd{background:none;color:#fff;border-color:#ffffff55}
+@media(max-width:600px){.cvp .rw{flex-direction:column;gap:0}}
+</style>
+<div class="cv" id="cv" role="dialog" aria-modal="true" aria-label="Résumé"><div class="cvp">
+<button class="cvx" type="button" id="cvx" aria-label="Close résumé">×</button>
+<h2>Sheanthiez Senthuran</h2>
+<div class="cvc">Ontario · Open to relocation · +1 416-669-4381 · sheanthiezs@gmail.com · linkedin.com/in/sheanthiez</div>
+<h4>OBJECTIVE</h4><p style="margin:0">Third-year Mechatronics Engineering student seeking a 12-month automation or controls co-op starting May 2027. Hands-on experience in ladder logic, control wiring, pneumatics, embedded systems and motor control.</p>
+<h4>SKILLS</h4><ul>
+<li><b>Automation &amp; controls:</b> ladder logic, Schneider Zelio relay control, RSLogix/PLC programming (introductory)</li>
+<li><b>Electrical &amp; fluid power:</b> control wiring, schematics, sensors, timers, pneumatics and solenoid valves</li>
+<li><b>Programming:</b> embedded C, TM4C123, Arduino, ADC, PWM, I²C LCD, VHDL on FPGA</li>
+<li><b>Analysis &amp; design:</b> MATLAB, Simulink, NI Multisim, Vivado/Vitis, SolidWorks, Microsoft Excel</li>
+<li><b>Field readiness:</b> full Canadian driver's licence, own transportation, site-safety experience</li></ul>
+<h4>EDUCATION</h4>
+<div class="rw">B.Eng. (Honours), Mechatronics Engineering — Robotics, Humber Polytechnic<span>Expected Summer 2029</span></div>
+<ul><li>GPA 3.5/4.0 · 82.4% average · Dean's Honour List</li><li>Completed: Microcontrollers, Fluid Power, Electric Circuits Analysis, Instrumentation &amp; Measurement, Numerical Methods</li><li>Winter 2027: Programmable Logic Controllers and Control Systems</li></ul>
+<div class="rw">Diploma, Information Systems — Esoft Metro Campus, Sri Lanka<span>2021 – 2022</span></div>
+<h4>TECHNICAL PROJECTS</h4>
+<div class="rw">Industrial Box Erector &amp; Packing Machine<span>Winter 2026</span></div><div class="sub">Role: control wiring design · assembly · ladder-logic programming</div>
+<ul><li>Programmed a multi-stage relay/ladder-logic sequence; designed and tested control wiring for pneumatic cylinders, vacuum, conveyors, limit switches, timers and solenoid valves.</li><li>Refined timing and interlocks to eliminate actuator collisions and improve cycle reliability.</li></ul>
+<div class="rw">FPGA-Based Stepper Motor Controller<span>Fall 2025</span></div>
+<ul><li>Wave-drive FSM in VHDL on a Basys3 with direction, step-count modes and ADC speed control; verified in Vivado and on hardware.</li></ul>
+<div class="rw">Automated Tomato Slicing System<span>Fall 2026</span></div>
+<ul><li>Produced about 60% of a 25-sheet SolidWorks drawing package; motion studies and a single-motor GT2 carriage revision.</li></ul>
+<div class="rw">Autonomous Targeting Turret<span>Winter 2026</span></div>
+<ul><li>ADC sampling, PWM servo control, 100 Hz SysTick loop, FSM mode switching and I²C LCD feedback on the TM4C123G.</li></ul>
+<h4>WORK EXPERIENCE</h4>
+<div class="rw">Audio Visual Technician &amp; Steel Hand — Nasco Staffing Solutions, Toronto<span>Apr 2025 – Dec 2026</span></div>
+<ul><li>Erected stages, towers and steel structures from blueprints at heights; installed and operated A/V systems to show deadlines.</li></ul>
+<div class="rw">Banking Executive — Commercial Bank of Ceylon, Colombo<span>Jan 2023 – Jul 2024</span></div>
+<div class="rw">Information Systems Technician — Digital Solutions LK, Colombo<span>Aug 2022 – Dec 2023</span></div>
+<h4>LEADERSHIP</h4><ul><li>Vice President, Communications &amp; Media — Engineers Without Borders, Humber Chapter (Dec 2026 – present)</li><li>BramHacks 2025 hackathon · University Cricket (2025) and Soccer (2026)</li></ul>
+</div><p class="cvn"><a class="cvd" href="assets/Sheanthiez_Senthuran_Resume.pdf" download>Download résumé (PDF)</a><a class="cvd" href="assets/Sheanthiez_Senthuran_Portfolio.pdf" download>Download portfolio (PDF)</a></p></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Gallery"><div class="bar"><div class="ti" id="lbt"></div><div class="ct" id="lbc"></div><button type="button" id="lbz" aria-label="Zoom">+</button><button type="button" id="lbx" aria-label="Close">✕</button></div>
+<div class="st" id="lbs"></div><button type="button" class="pv" id="lbp" aria-label="Previous">‹</button><button type="button" class="nx" id="lbn" aria-label="Next">›</button><div class="cap" id="lbcap"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pages=(k,n,cap)=>Array.from({length:n},(_,i)=>['img',`docs/${k}-${String(i+1).padStart(n>9?2:1,'0')}.jpg`,`${cap} ${i+1} of ${n}`]);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* loader */
+{const bar=$('#bbar');let p=0;const iv=setInterval(()=>{p=Math.min(100,p+18);bar.style.width=p+'%';if(p>=100){clearInterval(iv);setTimeout(finish,150)}},RM?10:70);}
+function finish(){$('#boot').classList.add('done');document.body.classList.add('ready')}
+setTimeout(finish,2500);
+
+/* portraits */
+{const pics=['me-1.jpg','me-2.jpg','me-3.jpg'],pos={'me-1.jpg':'50% 30%','me-2.jpg':'50% 20%','me-3.jpg':'50% 30%'};const i=Math.floor(Math.random()*3),a=pics[i],b=pics[(i+1+Math.floor(Math.random()*2))%3];
+ document.querySelectorAll('.pfp').forEach(e=>{e.src='assets/'+a;e.style.objectPosition=pos[a]});document.querySelectorAll('.pfp-alt').forEach(e=>{e.src='assets/'+b;e.style.objectPosition=pos[b]});}
+
+/* focus areas: tabs + word + description + tools */
+{const IC={relay:'<rect x="6" y="4" width="12" height="16" rx="1.5"/><path d="M9 8h6M9 12h6M12 16v4M12 4V2"/><circle cx="12" cy="16" r="1"/>',rung:'<path d="M3 4v16M21 4v16M3 12h4m3 0h2m3 0h2"/><path d="M7 9v6M10 9v6"/><path d="M17 9a3 3 0 0 1 0 6M19 9a3 3 0 0 0 0 6"/>',rack:'<rect x="3" y="5" width="18" height="14" rx="1"/><path d="M7 5v14M11 5v14M15 5v14"/><circle cx="5" cy="8" r=".6"/><circle cx="9" cy="8" r=".6"/><circle cx="13" cy="8" r=".6"/>',smart:'<rect x="4" y="3" width="16" height="18" rx="2"/><rect x="7" y="6" width="10" height="5" rx=".5"/><circle cx="9" cy="15" r="1"/><circle cx="12" cy="15" r="1"/><circle cx="15" cy="15" r="1"/>',servo:'<rect x="4" y="8" width="11" height="9" rx="1"/><circle cx="15" cy="12.5" r="1.4"/><path d="M15 12.5 21 7"/><path d="M6 8V6h7v2"/>',arm:'<path d="M4 21h9M8 21v-4l4-6 6 2"/><circle cx="8" cy="17" r="1.6"/><circle cx="12" cy="11" r="1.6"/><path d="M18 13v2.5m-1.5 0h3"/>',c:'<path d="M16 8.5A5 5 0 1 0 16 15.5"/><path d="M3 5h3M3 19h3M18 5h3M18 19h3"/>',py:'<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="m7 9 3 3-3 3M12 15h5"/>',matrix:'<path d="M4 4v16M20 4v16M4 4h2M4 20h2M18 4h2M18 20h2"/><path d="M8 9h2m4 0h2M8 15h2m4 0h2"/>',blocks:'<rect x="3" y="9" width="6" height="6" rx="1"/><rect x="15" y="9" width="6" height="6" rx="1"/><path d="M9 12h6m-2-2 2 2-2 2"/><path d="M18 15v4H6v-4"/>',pid:'<path d="M3 17c3 0 3-10 6-10s3 7 6 7 3-3 6-3"/><path d="M3 20h18" opacity=".5"/>',scope:'<rect x="3" y="4" width="18" height="13" rx="1"/><path d="M6 12l3-4 3 6 3-5 3 3"/><path d="M8 21h8M12 17v4"/>',cube:'<path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/>',cloud:'<path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="M10 14l2-2 2 2"/>',mill:'<path d="M12 3v7M9 10h6l-1 4h-4z"/><path d="M12 14v3"/><path d="M4 20h16M7 17h10"/>',dwg:'<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M14 16h6M14 20v-4M7 8h6M7 11l3 3"/><circle cx="7" cy="14" r="1"/>'};
+ const TOOLS={Automation:[['relay','Relay & ladder logic · box erector'],['smart','Schneider Zelio · box erector'],['rung','Allen-Bradley RSLogix · introductory'],['rack','Siemens TIA Portal · introductory']],Robotics:[['servo','Servo control · turret'],['c','Embedded C · turret'],['arm','KUKA robots · introductory'],['py','Python · introductory']],Controls:[['blocks','Simulink · DC chopper'],['matrix','MATLAB · DC chopper'],['pid','PWM control · turret'],['scope','NI Multisim · circuits']],Design:[['cube','SolidWorks · slicer, SpiderBotX'],['dwg','Drawings · 25-sheet package'],['cloud','Onshape · introductory'],['mill','Fusion 360 · introductory']]};
+ const DESC={Automation:'Wrote and debugged the ladder logic for a pneumatic box erector. Ready to help your team with PLC programming, panel wiring and line commissioning.',Robotics:'Built a dual-mode tracking turret in embedded C with PWM servos, IR sensing and a state machine. I can support robot programming, sensor integration and cell testing.',Controls:'Modelled a DC chopper drive in Simulink and verified it against theory. I bring hands-on MATLAB skills for drive tuning and control analysis.',Design:'Produced about 60% of a 25-sheet SolidWorks drawing package. I can turn your mechanical concepts into assemblies, motion studies and shop-ready drawings.'};
+ const BIG={Automation:'Industrial Automation',Robotics:'Robotics & Embedded',Controls:'Control Systems',Design:'Mechanical Design'};
+ const W=Object.keys(TOOLS),tabs=$('#ftabs'),fw=$('#fw'),fd=$('#fdesc'),box=$('#chips'),DUR=5200;let cur=0,t0=0,raf;
+ tabs.innerHTML=W.map((w,i)=>`<button type="button" role="tab" data-i="${i}">${w}<i></i></button>`).join('');
+ const bt=[...tabs.children];
+ function show(i){cur=i;bt.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i);b.querySelector('i').style.transform='scaleX(0)'});
+  fw.classList.add('off');fd.classList.add('off');[...box.children].forEach(c=>c.classList.remove('in'));
+  setTimeout(()=>{const w=W[i];fw.textContent=BIG[w];fd.textContent=DESC[w];fw.classList.remove('off');fd.classList.remove('off');
+   box.innerHTML=TOOLS[w].map(([ic,l])=>`<span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[ic]}</svg>${l}</span>`).join('');
+   [...box.children].forEach((c,k)=>setTimeout(()=>c.classList.add('in'),RM?0:70*k+80))},RM?0:320);t0=performance.now()}
+ function loop(now){const p=Math.min(1,(now-t0)/DUR);const bar=bt[cur].querySelector('i');bar.style.transform=`scaleX(${p})`;if(p>=1)show((cur+1)%W.length);raf=requestAnimationFrame(loop)}
+ tabs.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+ show(0);if(!RM)raf=requestAnimationFrame(loop);
+}
+
+/* career */
+const jobs=[
+ {t:'Audio Visual Technician & Steel Hand',l:'nasco.png',c:'Nasco Staffing Solutions · Toronto',y:'2025',d:'Apr 2025 – Dec 2026',b:['Erected concert stages, towers and steel structures from engineering blueprints, working at heights under site safety procedures.','Installed, cabled and operated large-scale A/V systems; troubleshot on-site under show deadlines.','Coordinated with large crews to deliver builds on schedule.']},
+ {t:'Banking Executive',l:'combank.png',c:'Commercial Bank of Ceylon · Colombo',y:'2023',d:'Jan 2023 – Jul 2024',b:['Managed client relationships and delivered customer service.','Marketed new products and services and provided financial guidance.']},
+ {t:'Information Systems Technician',l:'digisol.png',c:'Digital Solutions LK · Colombo',y:'2022',d:'Aug 2022 – Dec 2023',b:['Diagnosed and resolved hardware and software faults on server infrastructure.','Replaced failed server components and explained fixes clearly to clients.']}
+];
+$('#jobs').innerHTML=jobs.map(j=>`<div class="job rv"><div class="r"><img class="jl" src="assets/logos/${j.l}" alt="" loading="lazy"><h3>${j.t}</h3><div class="co">${j.c}</div></div><div class="yr">${j.y}<span>${j.d}</span></div><ul>${j.b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* work */
+const SL=[['img','slicer-prototype.jpg','Physical prototype: carriage and feed tube'],['vid','slicer-motion','SolidWorks motion study (Rev 3): one cut cycle, 3 mm slice-thickness target'],['img','docs/dwg-02.jpg','Drawing from the Team Red package'],['vid','slicer-cut','Rev 3 cut cycle with kinematics'],['vid','slicer-mech','Earlier mechanism revision (animation)'],['img','slicer-render.jpg','Render of the carriage assembly'],...pages('dwg',25,'Team Red drawing package, sheet')];
+const BOX=[['img','box-erector-demo.jpg','Completed machine at the project showcase, with erected boxes'],['img','box-erector-bench.jpg','On the bench during assembly and control wiring'],['img','proj-boxerector.jpg','Render (illustration) of the finished machine']];
+const CH=pages('chopper',6,'Project report, page');
+const CASES=[
+ {t:'Industrial Box Erector & Packing Machine',m:'Winter 2026 · Team project · Control wiring design, assembly, ladder-logic programming',c:'box-erector-demo.jpg',g:BOX,p:'An automated machine that erects and packs boxes using pneumatic actuators and relay-based control.',b:['Programmed a multi-stage relay/ladder-logic sequence coordinating pneumatic cylinders, vacuum, conveyors, limit switches, timers and solenoid valves.','Designed and tested the control wiring; iterated through flowcharts, ladder rungs and circuit diagrams.','Refined timing and interlocks to eliminate actuator collisions and improve cycle reliability.'],k:'Ladder logic, Schneider Zelio, pneumatics, control wiring'},
+ {t:'Automated Tomato Slicing System',m:'Fall 2026 · MENG 3050 Power Transmission Components · Team Red (4 students)',c:'slicer-prototype.jpg',g:SL,p:'A single-motor machine that slices tomatoes onto a hamburger conveyor. Design brief: the whole machine must fit inside a 10 × 10 × 10 in envelope and use one motor.',b:['Concept selection: the team chose a belt-driven rotary sector cutter (Concept B).','Revision 3: moved the carriage to a single-motor, two-belt GT2 drive after the motion study showed the driven side lagging.','My contribution: about 60% of the 25-sheet drawing package (including the ring retainer), plus SolidWorks motion studies and prototype assembly.'],k:'SolidWorks, motion studies, GT2 belt drives, engineering drawings'},
+ {t:'FPGA-Based Stepper Motor Controller',m:'Nov–Dec 2025 · MENG 2030 Digital Electronics · with Evan Sigl',c:'li-fpga-4.jpg',g:[['img','li-fpga-4.jpg','Basys3 FPGA driving the stepper through a ULN2003 driver'],['img','li-fpga-2.jpg','Synthesized RTL schematic in Vivado'],['img','li-fpga-3.jpg','Full-system simulation waveform']],p:'A fully digital stepper motor controller in VHDL, taken from theory to real hardware on a Basys3 FPGA.',b:['Designed a wave-drive finite state machine with CW/CCW direction and continuous or fixed step-count modes.','Added real-time speed control from an external ADC and potentiometer, with clock-division timing.','Verified FSM-only and full-system simulations in Vivado; measured timing and RPM closely matched calculations.'],k:'VHDL, Vivado, Basys3 FPGA, ULN2003 driver'},
+ {t:'Autonomous Targeting Turret',m:'Winter 2026 · MENG 2530 Microcontrollers · Wiring design, electrical assembly, embedded C',c:'turret.jpg',g:[['img','turret.jpg','3D-printed pan-tilt turret with IR sensor, wired for testing']],p:'A dual-mode pan-tilt turret on the TI TM4C123G LaunchPad that tracks targets autonomously with an IR sensor or manually by joystick.',b:['Implemented ADC sampling, PWM servo control, a 100 Hz SysTick loop and an FSM for mode switching.','Added an I²C LCD for live system feedback.','Resolved GPIO/PWM interference and power-distribution issues through system-level troubleshooting.'],k:'Embedded C, TM4C123, ADC, PWM, I²C'},
+ {t:'DC Motor Speed Control with a One-Quadrant Chopper',m:'Fall 2026 · MENG 3010 Electric Motors',c:'chopper-plot.jpg',g:[['img','chopper-plot.jpg','Shaft speed and mean armature voltage vs duty cycle'],...CH],p:'Simulation study of a 240 V Class A chopper driving a fixed-field DC motor.',b:['Built the drive and motor model in MATLAB/Simulink.','Swept duty cycle from 10% to 90% under two loads and verified settled speed against theory.','Analysed PWM current ripple and the transient response to duty-cycle steps.'],k:'MATLAB, Simulink, power electronics'}
+];
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){const c=ALL[+b.dataset.c];openG(c.g,0,c.t)}});
+const MORE=[
+ {t:'SpiderBotX — Klann-Linkage Walking Robot',i:'li-spider-5.jpg',g:[['img','li-spider-5.jpg','Final model'],['img','li-spider-4.jpg','Final model with the Arduino and wiring'],['img','li-spider-3.jpg','Production model during assembly'],['img','li-spider-1.jpg','Isometric view of the SolidWorks model'],['img','li-spider-2.jpg','Side view of the SolidWorks model']],m:'Feb–Mar 2025 · Engineering Design · with Gurpratap Smagh',p:'Four-legged walking robot that turns rotary gear motion into leg motion through a Klann linkage. Designed in SolidWorks, laser-cut at Humber FAST and controlled by an Arduino that detects and avoids obstacles.'},
+ {t:'Horologium — Weight-Driven Mechanical Clock',i:'li-clock-3.jpg',g:[['img','li-clock-3.jpg','The finished clock and gear train'],['img','li-clock-1.jpg','Team presentation at the project showcase'],['img','li-clock-2.jpg','Showcase table and branding']],m:'Sep–Dec 2024 · Team project · AutoCAD · gear design',p:'Gear-train clock driven by falling weights that keeps seconds, minutes and hours accurately over a full day, built from 3D-printed and laser-cut parts and presented at the term showcase.'},
+ {t:'Concrete Compressive Strength Prediction',i:'proj-concrete.jpg',m:'Fall 2026 · MENG 3065 Introduction to AI',p:'Machine-learning model predicting concrete strength from mix composition; team project and presentation.'},
+ {t:'Live Lecture Assistant',i:'proj-lecture.jpg',m:'Personal project · Windows desktop',p:'Desktop tool that live-transcribes system audio from lectures and meetings and surfaces answers to questions as they arise.'},
+ {t:'Wearable Mounting Adapter',i:'proj-wearable.jpg',m:'Personal project · SolidWorks',p:'3D-printed adapter to mount a fitness tracker onto a 12 mm stainless-steel bracelet.'}
+];
+
+const FEAT=['Industrial Box Erector & Packing Machine','FPGA-Based Stepper Motor Controller','Automated Tomato Slicing System'];
+const ALL0=[...CASES,...MORE.map(x=>({t:x.t,m:x.m,c:x.i,g:x.g||(x.i?[['img',x.i,x.t]]:[]),p:x.p,b:[],k:''}))];
+const ALL=[...FEAT.map(n=>ALL0.find(c=>c.t===n)),...ALL0.filter(c=>!FEAT.includes(c.t))];
+$('#feat').innerHTML=ALL.slice(0,3).map((c,k)=>`<article class="fc rv"><button class="fim" type="button" data-c="${k}" aria-label="Open ${esc(c.t)} gallery"><img src="assets/${c.c}" alt="${esc(c.t)}" loading="lazy"><span class="n">${c.g.length} files</span></button><div class="fx2"><div class="no">Featured ${k+1}</div><div class="mt">${c.m}</div><h3>${c.t}</h3><p>${c.p}</p><ul>${c.b.map(x=>`<li>${x}</li>`).join('')}</ul><div class="tl2"><b>Tools</b>${c.k}</div><button class="vb" type="button" data-c="${k}">Open ${c.g.length} files →</button></div></article>`).join('');
+const REST=ALL.slice(3);
+$('#track').innerHTML=REST.map((c,k)=>`<article class="pc"><button class="im" type="button" data-c="${k+3}" aria-label="Open ${esc(c.t)} gallery"><img src="assets/${c.c}" alt="${esc(c.t)}" loading="lazy" decoding="async"${/plot|fpga-2|fpga-3/.test(c.c)?' style="object-fit:contain;background:#fff"':''}><span class="n">${c.g.length} ${c.g.length>1?'files':'photo'}</span></button><div class="tx"><div class="no">${String(k+4).padStart(2,'0')}</div><div class="mt">${c.m}</div><h3>${c.t}</h3><p>${c.p}</p>${c.b.length?`<ul>${c.b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${c.k?`<div class="tl2"><b>Tools</b>${c.k}</div>`:''}${c.g.length>1?`<button class="vb" type="button" data-c="${k+3}">Open ${c.g.length} files →</button>`:''}</div></article>`).join('');
+
+/* skills ladder */
+const S=[
+ ['Controls & automation','Relay and ladder-logic design, Schneider Zelio smart relay, RSLogix / PLC programming (introductory), control wiring and schematics, timers, limit switches'],
+ ['Fluid power','Pneumatic system design, cylinders, vacuum, solenoid valves'],
+ ['Embedded systems','TI Tiva TM4C123 (ADC, SPI, I²C, SysTick, GPTM, PWM), embedded C, ARM assembly, Arduino, sensors'],
+ ['Digital & electronics','FPGA design in VHDL (Basys3, Vivado / Vitis), PCB design and soldering, NI Multisim'],
+ ['Mechanical design','SolidWorks part, assembly and drawing, motion studies, 3D printing, laser cutting, blueprint reading'],
+ ['Analysis & software','MATLAB, Simulink, numerical methods, machine learning, Microsoft Excel'],
+ ['Professional','Site safety, crew coordination, client communication, multilingual; full Canadian driver’s licence']
+];
+
+$('#lad').innerHTML=S.map(([a,b],i)=>`<div class="rung"><div class="rl"><span class="w"><i></i></span><span class="ct"><small>X${i}</small></span><span class="w"><i></i></span><span class="cl"><small>Y${i}</small></span><span class="w" style="flex:.2"><i></i></span></div><div class="rt"><b>${a}</b><span>${b}</span></div></div>`).join('');
+const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');$('#lad').classList.add('pw');rio.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('.rung').forEach(r=>rio.observe(r));
+
+/* posts */
+const POSTS=[
+ {a:'me',d:'January 2026',t:'FPGA-based stepper motor controller | VHDL | Basys3',p:'Designed a fully digital stepper motor controller: a wave-drive FSM in VHDL with CW/CCW direction, continuous and fixed step-count modes, and real-time speed control from an external ADC and potentiometer. Verified in Vivado, deployed on a Basys3 driving a real motor through a ULN2003; measured timing and RPM matched theory.',s:'62 reactions · 2,788 impressions'},
+ {a:'me',d:'February 2026',t:'Safety is engineered, not assumed',p:'Reflections from concert production work at Nasco: working at heights around automation-driven, safety-critical systems, and a conversation with a P.Eng. about licensure and responsibility for public safety.',s:'16 reactions · 814 impressions'},
+ {a:'Saksham Sharma',r:'Teammate post',d:'April 2026',t:'Autonomous Targeting Turret — MENG-2530',p:'Team showcase of the TM4C123G turret: IR-sensor autonomous tracking, joystick manual mode, PWM servo control, a 100 Hz SysTick loop, FSM mode switching and I²C LCD feedback.',s:'20 reactions'},
+ {a:'Saksham Sharma',r:'Teammate post',d:'November 2025',t:'BramHacks 2025',p:'Competed as a four-person team at the BramHacks hackathon: ideation, building under time pressure and presenting to mentors and judges.',s:'28 reactions'},
+ {a:'me',d:'April 2025',t:'SpiderBotX — walking robot using the Klann mechanism',p:'Launched the project page for our Klann-linkage walking robot, built for Engineering Design with Prof. Ali Taha: SolidWorks design, laser-cut parts and Arduino obstacle avoidance.',s:'8 reactions'},
+ {a:'Gurpratap Smagh',r:'Teammate post',d:'April 2025',t:'4-legged walking spider robot',p:'Team write-up of the Klann-mechanism spider robot presented at the end of Engineering Design, designed in SolidWorks and controlled with an Arduino to detect and avoid obstacles.',s:'24 reactions'}
+];
+
+$('#pg').innerHTML=POSTS.map(x=>{const me=x.a==='me';return `<article class="post"><div class="ph2">${me?'<img class="pfp" alt="" src="assets/me-2.jpg">':`<div class="av">${x.a.split(' ').map(w=>w[0]).join('')}</div>`}<div><b>${me?'Sheanthiez Senthuran':esc(x.a)}</b><span>${me?'Post':'Teammate post'} · ${x.d}</span></div></div><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p><div class="st"><span>${x.s}</span></div></article>`}).join('');
+{const pics=document.querySelectorAll('#pg .pfp'),src=document.querySelector('nav .pfp');pics.forEach(e=>{e.src=src.src;e.style.objectPosition=src.style.objectPosition})}
+
+/* files */
+const DOCS=[
+ {t:'DC motor speed control — project report',s:'MENG 3010 Electric Motors · 6 pages',th:'docs/chopper-2.jpg',g:CH},
+ {t:'Automated tomato slicer — drawing package',s:'MENG 3050 · Team Red · 25 sheets, Rev V8',th:'docs/dwg-02.jpg',g:pages('dwg',25,'Drawing package, sheet')},
+ {t:'Automated tomato slicer — motion studies',s:'3 animations',th:'slicer-motion.jpg',g:SL.filter(x=>x[0]==='vid')},
+ {t:'Certificate — 3D Printing Tutorial',s:'Humber IDEA Lab · November 2026',th:'cert-idealab-1.jpg',g:[['img','cert-idealab-1.jpg','Humber IDEA Lab — 3D Printing Tutorial, proof of completion']]},
+ {t:'Certificate — Excel 2016',s:'LearnFree · October 2026',th:'cert-excel.jpg',g:[['img','cert-excel.jpg','LearnFree — Excel 2016 certificate']]}
+];
+
+$('#dl').innerHTML=DOCS.map((d,k)=>`<button class="doc" type="button" data-d="${k}"><img src="assets/${d.th}" alt="" loading="lazy"><div><b>${d.t}</b><span>${d.s}</span></div><em>Open →</em></button>`).join('');
+$('#dl').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b){const d=DOCS[+b.dataset.d];openG(d.g,0,d.t)}});
+
+/* lightbox */
+const lb=$('#lb'),lbs=$('#lbs');let G=[],gi=0,last=null;
+function show(){const[t,f,c]=G[gi];lbs.classList.remove('zm');
+ lbs.innerHTML=t==='vid'?`<video src="assets/${f}.mp4" poster="assets/${f}.jpg" autoplay loop muted playsinline controls></video>`:`<img src="assets/${f}" alt="${c}">`;
+ $('#lbcap').textContent=c;$('#lbc').textContent=G.length>1?`${gi+1} / ${G.length}`:'';
+ $('#lbp').style.visibility=$('#lbn').style.visibility=G.length>1?'visible':'hidden';
+ $('#lbz').style.display=t==='img'?'grid':'none';
+ [gi+1,gi-1].forEach(j=>{const x=G[(j+G.length)%G.length];if(x&&x[0]==='img'){const im=new Image();im.src='assets/'+x[1]}})}
+function openG(m,i,t){if(!m||!m.length)return;G=m;gi=i;last=document.activeElement;$('#lbt').textContent=t;lb.classList.add('open');document.body.style.overflow='hidden';show();$('#lbx').focus()}
+function closeG(){lb.classList.remove('open');lbs.innerHTML='';document.body.style.overflow='';if(last)last.focus()}
+const go=d=>{gi=(gi+d+G.length)%G.length;show()};
+$('#lbx').addEventListener('click',closeG);$('#lbp').addEventListener('click',()=>go(-1));$('#lbn').addEventListener('click',()=>go(1));
+$('#lbz').addEventListener('click',()=>{const im=lbs.querySelector('img');if(!im)return;im.classList.toggle('zoomed');lbs.classList.toggle('zm')});
+lbs.addEventListener('click',e=>{if(e.target===lbs)closeG()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')closeG();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+let tx=null;lbs.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+lbs.addEventListener('touchend',e=>{if(tx===null||lbs.classList.contains('zm'))return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)go(dx<0?1:-1);tx=null},{passive:true});
+
+
+
+
+/* story: Apple-style pinned scroll scene */
+{const S=$('#story'),A=$('#siA'),B=$('#siB'),sh=$('#shd'),T=[0,1,2,3].map(i=>$('#t'+i)),bar=$('#sbar');
+ const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),seg=(p,a,b)=>cl((p-a)/(b-a)),ez=t=>1-Math.pow(1-t,3);
+ const win=(p,a,b,f=.05)=>Math.min(seg(p,a,a+f),1-seg(p,b-f,b));
+ function upd(){if(RM)return;const r=S.getBoundingClientRect(),span=S.offsetHeight-innerHeight,p=cl(-r.top/span);
+  const g=ez(seg(p,0,.3));A.style.transform=`scale(${.52+.48*g+.08*seg(p,.55,.8)})`;A.style.borderRadius=`${28*(1-g)}px`;A.style.filter=`brightness(${1-.35*seg(p,.55,.8)})`;
+  B.style.transform=`translateY(${(1-ez(seg(p,.55,.78)))*108}%) scale(${1.08-.08*seg(p,.78,1)})`;
+  sh.style.opacity=seg(p,.22,.34);
+  const w=[win(p,.02,.24,.06),win(p,.3,.54),win(p,.56,.76),cl(seg(p,.8,.86))];
+  T.forEach((t,i)=>{t.style.opacity=w[i];const y=(1-w[i])*30;t.style.transform=i===0?`translateY(calc(-50% + ${y}px)) scale(${1+.15*seg(p,.02,.24)})`:`translateY(${y}px)`});
+  bar.style.width=p*100+'%'}
+ addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});addEventListener('resize',upd);upd();}
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* scroll: nav, progress, timeline, horizontal work */
+const nav=$('#nav'),prog=$('#prog'),tl=$('#tl'),fl=$('#fl'),hs=$('#hs'),track=$('#track'),hbar=$('#hbar'),hlab=$('#hlab');
+const links=[...document.querySelectorAll('#links a')],secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const wide=()=>innerWidth>860;
+function sizeHS(){}
+let tk=false;
+function onS(){tk=false;const y=scrollY,H=document.documentElement.scrollHeight-innerHeight;
+ nav.classList.toggle('solid',y>innerHeight*.5);prog.style.width=(H>0?y/H*100:0)+'%';
+ const r=tl.getBoundingClientRect();fl.style.height=Math.max(0,Math.min(r.height,innerHeight*.55-r.top))+'px';
+
+ let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<innerHeight*.4)cur=i});links.forEach((a,i)=>a.classList.toggle('on',i===cur))}
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onS)}},{passive:true});
+const ro=new ResizeObserver(()=>{sizeHS();onS()});ro.observe(document.body);
+addEventListener('load',()=>{sizeHS();onS()});sizeHS();onS();
+
+/* project carousel: swipe, drag, arrows, keys, auto-roll */
+{const tr=track,cards=()=>[...tr.children];let auto,hover=false,down=false,sx=0,sl=0,moved=false;
+ const idx=()=>{const c=cards(),x=tr.scrollLeft;let best=0,bd=1e9;c.forEach((e,i)=>{const d=Math.abs(e.offsetLeft-tr.offsetLeft-x-parseFloat(getComputedStyle(tr).paddingLeft)+0);if(d<bd){bd=d;best=i}});return best};
+ const go=i=>{const c=cards();i=(i+c.length)%c.length;tr.scrollTo({left:c[i].offsetLeft-c[0].offsetLeft,behavior:RM?'auto':'smooth'})};
+ const upd=()=>{const m=tr.scrollWidth-tr.clientWidth,p=m>0?tr.scrollLeft/m:0;hbar.style.width=(p*100)+'%';const i=Math.round(p*(cards().length-1));hlab.textContent=String(i+1).padStart(2,'0')+' / '+String(cards().length).padStart(2,'0')};
+ tr.addEventListener('scroll',()=>requestAnimationFrame(upd),{passive:true});upd();
+ $('#prv').addEventListener('click',()=>{go(idx()-1);rs()});$('#nxt').addEventListener('click',()=>{go(idx()+1);rs()});
+ tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(idx()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(idx()-1)}});
+ tr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;moved=false;sx=e.clientX;sl=tr.scrollLeft});
+ addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>5){moved=true;tr.classList.add('drag')}tr.scrollLeft=sl-dx});
+ addEventListener('pointerup',()=>{if(!down)return;down=false;if(moved){tr.classList.remove('drag');go(idx())}});
+ tr.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+ const start=()=>{clearInterval(auto);if(!RM)auto=setInterval(()=>{if(!hover&&!down&&document.visibilityState==='visible'&&inView)go(idx()+1)},4500)},rs=()=>start();
+ let inView=false;new IntersectionObserver(es=>{inView=es[0].isIntersecting}).observe(tr);
+ tr.addEventListener('mouseenter',()=>hover=true);tr.addEventListener('mouseleave',()=>hover=false);tr.addEventListener('touchstart',()=>{hover=true;clearTimeout(tr._t);tr._t=setTimeout(()=>hover=false,6000)},{passive:true});
+ start();}
+
+/* résumé */
+{const cv=$('#cv');const open=()=>{cv.classList.add('open');document.body.style.overflow='hidden';$('#cvx').focus()},close=()=>{cv.classList.remove('open');document.body.style.overflow=''};
+ $('#cvbtn').addEventListener('click',open);$('#cvx').addEventListener('click',close);cv.addEventListener('click',e=>{if(e.target===cv)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&cv.classList.contains('open'))close()});
+ document.querySelectorAll('[data-cv]').forEach(b=>b.addEventListener('click',open));}
+
+/* copy */
+
+$('#yr').textContent=new Date().getFullYear();
+
+/* 3D SCENE */
+const cntEl=$('#cnt');
+(function(){
+ const cv=$('#gl');if(!window.THREE)return;
+ let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return}
+ R.setPixelRatio(Math.min(devicePixelRatio||1,1.6));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+ const S3=new THREE.Scene();S3.fog=new THREE.Fog(0x0b0d11,9,22);
+ const cam=new THREE.PerspectiveCamera(28,1,.1,80);
+ S3.add(new THREE.HemisphereLight(0xdde6f2,0x0b0e14,.55));
+ const key=new THREE.DirectionalLight(0xfff4ea,.95);key.position.set(3,6,5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+ Object.assign(key.shadow.camera,{left:-5,right:5,top:4,bottom:-4,near:.5,far:20});key.shadow.bias=-.0004;S3.add(key);
+ const rim=new THREE.DirectionalLight(0x8fc9ff,.7);rim.position.set(-4,3,-4);S3.add(rim);
+ const M=(c,r=.6,m=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,metalness:m});
+ const suit=M(0x1b2a4e,.7),suitD=M(0x101a33,.8),shirt=M(0xf1f3f6,.6),tie=M(0x0f1626,.5),skin=M(0x8a5434,.55),hair=M(0x0c0b0b,.9),shoe=M(0x0a0a0a,.35,.2),
+  steel=M(0x9aa3ae,.35,.75),blank=M(0xb8bfc8,.3,.85),deskM=M(0x262a31,.85,0),dark=M(0x262b33,.55,.4),part=M(0xd2d6dc,.4,.3),orange=M(0xd8dde4,.4,.3),joint=M(0x5d6672,.35,.6),
+  tape=M(0xc9a227,.7),acc=new THREE.MeshStandardMaterial({color:0x5cc8ff,roughness:.3,emissive:0x0a3550}),eM=new THREE.LineBasicMaterial({color:0x0b0e13,transparent:true,opacity:.45});
+ const mesh=(g,m,p,sh=true)=>{const o=new THREE.Mesh(g,m);if(p)o.position.set(...p);o.castShadow=sh;o.receiveShadow=true;return o};
+ const cad=(g,m,p)=>{const o=mesh(g,m,p);o.add(new THREE.LineSegments(new THREE.EdgesGeometry(g,25),eM));return o};
+ const B=(w,h,d)=>new THREE.BoxGeometry(w,h,d),C=(a,b,h,n=24)=>new THREE.CylinderGeometry(a,b,h,n),Sp=(r,a=16,b=12)=>new THREE.SphereGeometry(r,a,b);
+ const L=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),sm=t=>t*t*(3-2*t),PI=Math.PI;
+ const angL=(a,b,t)=>{let d=((b-a+PI)%(2*PI)+2*PI)%(2*PI)-PI;return a+d*t};
+
+ const root=new THREE.Group();S3.add(root);
+ const floor=mesh(new THREE.PlaneGeometry(40,40),new THREE.ShadowMaterial({opacity:.5}),null,false);floor.rotation.x=-PI/2;root.add(floor);
+ const grid=new THREE.GridHelper(40,80,0x202a36,0x131920);grid.position.y=.001;root.add(grid);
+ // safety tape around robot cell
+ [[1.75,-1.7,2.9,.04],[1.75,.35,2.9,.04],[.3,-.675,.04,2.09],[3.2,-.675,.04,2.09]].forEach(([x,z,w,d])=>root.add(mesh(B(w,.004,d),tape,[x,.003,z],false)));
+
+ /* ---------- workstation ---------- */
+ const WS={x:-1.25,z:0};const desk=new THREE.Group();desk.position.set(WS.x,0,WS.z);root.add(desk);
+ desk.add(mesh(B(1.6,.05,.8),deskM,[0,.74,.42]));
+ [[-.76,.08],[.76,.08],[-.76,.78],[.76,.78]].forEach(([x,z])=>desk.add(mesh(B(.045,.72,.045),steel,[x,.36,z])));
+ const lap=new THREE.Group();lap.position.set(0,.765,.29);lap.rotation.y=PI;desk.add(lap);
+ lap.add(mesh(B(.38,.018,.26),steel,[0,0,0]));
+ const lid=new THREE.Group();lid.position.set(0,.01,-.125);lid.rotation.x=-.28;lap.add(lid);lid.add(mesh(B(.38,.25,.012),steel,[0,.125,0]));
+ const scC=document.createElement('canvas');scC.width=256;scC.height=160;const scX=scC.getContext('2d'),scT=new THREE.CanvasTexture(scC);
+ const scr=new THREE.Mesh(new THREE.PlaneGeometry(.35,.22),new THREE.MeshBasicMaterial({map:scT}));scr.position.set(0,.125,.0065);lid.add(scr);
+ desk.add(mesh(C(.038,.034,.1),M(0xe9edf3,.4),[-.5,.815,.5]));
+ const chair=new THREE.Group();desk.add(chair);
+ chair.add(mesh(B(.5,.07,.48),M(0x15181d,.7),[0,.46,0]));chair.add(mesh(B(.5,.6,.06),M(0x15181d,.7),[0,.82,-.26]));chair.add(mesh(C(.03,.03,.38,12),steel,[0,.25,0]));
+ for(let i=0;i<5;i++){const l=mesh(B(.04,.03,.3),steel,[Math.sin(i*1.256)*.15,.05,Math.cos(i*1.256)*.15]);l.rotation.y=i*1.256;chair.add(l)}
+ // code display above desk
+ const hc=document.createElement('canvas');hc.width=640;hc.height=380;const hx=hc.getContext('2d'),ht=new THREE.CanvasTexture(hc);
+ const holo=new THREE.Mesh(new THREE.PlaneGeometry(.92,.55),new THREE.MeshBasicMaterial({map:ht,transparent:true,opacity:.92,side:THREE.DoubleSide,depthWrite:false}));
+ holo.position.set(WS.x-.15,1.42,.62);holo.rotation.y=.35;root.add(holo);
+ holo.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(.92,.55)),new THREE.LineBasicMaterial({color:0x5cc8ff,transparent:true,opacity:.5})));
+
+ /* ---------- HMI panel ---------- */
+ const H={x:.12,z:.8};const hmi=new THREE.Group();hmi.position.set(H.x,0,H.z);hmi.rotation.y=-PI/2;root.add(hmi);
+ hmi.add(mesh(B(.08,1.05,.08),dark,[0,.525,0]));hmi.add(mesh(B(.3,.02,.3),dark,[0,.01,0]));
+ const hp=new THREE.Group();hp.position.set(0,1.12,.02);hp.rotation.x=-.5;hmi.add(hp);
+ hp.add(mesh(B(.42,.3,.05),dark,[0,0,0]));
+ const hmC=document.createElement('canvas');hmC.width=256;hmC.height=176;const hmX=hmC.getContext('2d'),hmT=new THREE.CanvasTexture(hmC);
+ const hs=new THREE.Mesh(new THREE.PlaneGeometry(.36,.24),new THREE.MeshBasicMaterial({map:hmT}));hs.position.z=.026;hp.add(hs);
+ const estop=mesh(C(.025,.025,.03,16),M(0xc0392b,.4),[.17,.02,0]);
+ hmi.add(mesh(B(.16,.1,.1),M(0xc9a227,.6),[0,.86,.06]));const eb=mesh(C(.03,.03,.03,16),M(0xb3261e,.4),[0,.86,.125]);eb.rotation.x=PI/2;hmi.add(eb);
+
+ /* ---------- robot cell ---------- */
+ const RB={x:1.6,y:.4,z:-.35,s:.42};
+ root.add(cad(B(.55,.4,.55),dark,[RB.x,.2,RB.z]));
+ const rob=new THREE.Group();rob.scale.setScalar(RB.s);rob.position.set(RB.x,RB.y,RB.z);root.add(rob);
+ rob.add(cad(C(1.05,1.2,.35,40),dark,[0,.175,0]));
+ const J1=new THREE.Group();J1.position.y=.35;rob.add(J1);
+ J1.add(cad(C(.85,.9,.45,40),orange,[0,.225,0]));J1.add(cad(B(.5,.9,.95),orange,[0,.75,0]));
+ const J2=new THREE.Group();J2.position.y=1.05;J1.add(J2);
+ const pin=(g,h)=>{const c=cad(C(.32,.32,h,32),joint);c.rotation.x=PI/2;c.add(mesh(C(.33,.33,.06,32),acc,[0,h/2-.06,0]));g.add(c)};pin(J2,1.05);
+ J2.add(cad(B(.42,2.2,.5),orange,[0,1.1,0]));
+ const J3=new THREE.Group();J3.position.y=2.2;J2.add(J3);pin(J3,.85);J3.add(cad(B(.34,1.8,.4),orange,[0,.9,0]));
+ const J4=new THREE.Group();J4.position.y=1.8;J3.add(J4);pin(J4,.6);
+ J4.add(cad(C(.16,.2,.4,24),dark,[0,.25,0]));J4.add(cad(B(.6,.12,.28),part,[0,.5,0]));
+ const fA=cad(B(.08,.42,.22),dark,[-.22,.76,0]),fB=cad(B(.08,.42,.22),dark,[.22,.76,0]);J4.add(fA,fB);
+ const TCP=new THREE.Object3D();TCP.position.set(0,.76,0);J4.add(TCP);
+
+ // conveyor along x
+ const CV={z:-1.3,y:.75,x0:.35,x1:3.05};
+ const belC=document.createElement('canvas');belC.width=64;belC.height=64;const bx=belC.getContext('2d');bx.fillStyle='#1a1e24';bx.fillRect(0,0,64,64);bx.fillStyle='#2b313a';bx.fillRect(0,0,6,64);
+ const belT=new THREE.CanvasTexture(belC);belT.wrapS=belT.wrapT=THREE.RepeatWrapping;belT.repeat.set(18,1);
+ const belt=mesh(B(CV.x1-CV.x0,.04,.34),new THREE.MeshStandardMaterial({map:belT,roughness:.8}),[(CV.x0+CV.x1)/2,CV.y-.02,CV.z]);root.add(belt);
+ [-1,1].forEach(s=>root.add(mesh(B(CV.x1-CV.x0+.1,.08,.04),steel,[(CV.x0+CV.x1)/2,CV.y-.03,CV.z+s*.19])));
+ [CV.x0+.1,(CV.x0+CV.x1)/2,CV.x1-.1].forEach(x=>[-1,1].forEach(s=>root.add(mesh(B(.04,CV.y-.06,.04),steel,[x,(CV.y-.06)/2,CV.z+s*.17]))));
+ // photo-eye at pick point
+ root.add(mesh(B(.04,.12,.04),dark,[1.15,CV.y+.04,CV.z+.22]));const eye=mesh(Sp(.012),new THREE.MeshBasicMaterial({color:0x3ddc84}),[1.15,CV.y+.07,CV.z+.198],false);root.add(eye);
+
+ // laser station
+ const LS={x:2.55,z:-.35,y:.75};
+ root.add(cad(B(.7,.75,.7),dark,[LS.x,.375,LS.z]));
+ root.add(mesh(B(.3,.02,.3),steel,[LS.x,LS.y+.01,LS.z]));
+ [-1,1].forEach(s=>root.add(mesh(B(.04,.05,.68),steel,[LS.x+s*.31,LS.y+.025,LS.z])));
+ const gan=new THREE.Group();root.add(gan);
+ [-1,1].forEach(s=>gan.add(mesh(B(.05,.55,.06),M(0x3a414b,.5,.4),[LS.x+s*.31,LS.y+.3,0])));
+ gan.add(mesh(B(.68,.07,.08),M(0x3a414b,.5,.4),[LS.x,LS.y+.6,0]));
+ const head=new THREE.Group();gan.add(head);head.add(mesh(B(.09,.14,.1),M(0x1a1e24,.4,.5),[0,LS.y+.52,0]));
+ const nz=mesh(C(.015,.025,.06,12),steel,[0,LS.y+.42,0]);head.add(nz);
+ const beamM=new THREE.MeshBasicMaterial({color:0x7fd8ff,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+ const beam=new THREE.Mesh(C(.006,.006,1,8),beamM);head.add(beam);
+ const glow=new THREE.PointLight(0xffa24a,0,1.2);root.add(glow);
+ // sparks
+ const NSP=160,spG=new THREE.BufferGeometry(),spP=new Float32Array(NSP*3),spV=new Float32Array(NSP*3),spL=new Float32Array(NSP);
+ spG.setAttribute('position',new THREE.BufferAttribute(spP,3));
+ const sparks=new THREE.Points(spG,new THREE.PointsMaterial({color:0xffb766,size:.022,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));root.add(sparks);
+ for(let i=0;i<NSP;i++){spP[i*3+1]=-10}
+ let spI=0;function emit(p,n){for(let k=0;k<n;k++){const i=spI++%NSP;spP[i*3]=p.x;spP[i*3+1]=p.y;spP[i*3+2]=p.z;const a=Math.random()*PI*2,v=.6+Math.random()*1.4;spV[i*3]=Math.cos(a)*v*.6;spV[i*3+1]=.6+Math.random()*1.4;spV[i*3+2]=Math.sin(a)*v*.6;spL[i]=.35+Math.random()*.4}}
+ function stepSparks(dt){for(let i=0;i<NSP;i++){if(spL[i]<=0){spP[i*3+1]=-10;continue}spL[i]-=dt;spV[i*3+1]-=4.5*dt;spP[i*3]+=spV[i*3]*dt;spP[i*3+1]+=spV[i*3+1]*dt;spP[i*3+2]+=spV[i*3+2]*dt;if(spP[i*3+1]<LS.y+.02&&Math.abs(spP[i*3]-LS.x)<.34&&Math.abs(spP[i*3+2]-LS.z)<.34){spV[i*3+1]*=-.3;spP[i*3+1]=LS.y+.02}}spG.attributes.position.needsUpdate=true}
+
+ // parts
+ const PS=.15,parts=[];const markM=new THREE.MeshBasicMaterial({color:0x5cc8ff});
+ function newPart(){const g=new THREE.Group();const m=cad(B(PS,PS*.6,PS),blank);g.add(m);
+  const mk=new THREE.Mesh(new THREE.PlaneGeometry(PS*.7,PS*.7),markM);mk.rotation.x=-PI/2;mk.position.y=PS*.3+.001;mk.scale.set(.001,1,1);g.add(mk);
+  g.userData={st:'in',mk};g.position.set(CV.x0+.05,CV.y+PS*.3,CV.z);root.add(g);parts.push(g);return g}
+ let feed=newPart();
+
+ /* ---------- robot motion ---------- */
+ const IKL=(r,y)=>{r/=RB.s;y=(y-RB.y)/RB.s;const L1=2.2,L2=1.8,dx=r,dy=y+.76-1.4,d=Math.min(3.95,Math.hypot(dx,dy)),c=(d*d-L1*L1-L2*L2)/(2*L1*L2),q2=Math.acos(cl(c,-1,1)),a=Math.atan2(dx,dy),b=Math.atan2(L2*Math.sin(q2),L1+L2*Math.cos(q2)),q1=a-b;return[q1,q2,PI-q1-q2]};
+ const pose=(x,y,z)=>{const dx=x-RB.x,dz=z-RB.z;return[Math.atan2(dz,-dx),...IKL(Math.hypot(dx,dz),y)]};
+ const yPick=CV.y+PS*.3,yUp=CV.y+.42;
+ const PT={pa:pose(1.15,yUp,CV.z),pd:pose(1.15,yPick,CV.z),fa:pose(LS.x,yUp+.05,LS.z),fd:pose(LS.x,LS.y+.02+PS*.3,LS.z),park:pose(1.75,1.35,.3),oa:pose(2.2,yUp,CV.z),od:pose(2.2,yPick,CV.z)};
+ const SEQ=[['pa',0,.9,'waitPart'],['pd',0,.6],['pd',1,.35,'grab'],['pa',1,.6],['fa',1,1.1],['fd',1,.6],['fd',0,.35,'toFix'],['fa',0,.5],['park',0,.9,'laser'],['fa',0,.9,'waitLaser'],['fd',0,.6],['fd',1,.35,'grabFix'],['fa',1,.6],['oa',1,1.1],['od',1,.6],['od',0,.35,'toOut'],['oa',0,.5]];
+ let si=0,st0=0,from=[...PT.pa,0],cur=[...from],held=null,fix=null,laserT=-1,laserDone=false,made=42,hold=false;
+ function setPose(p){J1.rotation.y=p[0];J2.rotation.z=p[1];J3.rotation.z=p[2];J4.rotation.z=p[3];fA.position.x=-(p[4]?.2:.28);fB.position.x=(p[4]?.2:.28)}
+ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,TV=new THREE.Vector3();
+ function robot(now,dt){
+  const [k,g,d,ev]=SEQ[si],tg=[...PT[k],g];
+  if(hold){if(ev==='waitPart'&&feed&&feed.userData.st==='ready'||ev==='waitLaser'&&laserDone){hold=false;st0=now}else return}
+  let t=RM?1:cl((now-st0)/(d*1000));const e=ease(t);
+  cur[0]=angL(from[0],tg[0],e);for(let i=1;i<4;i++)cur[i]=L(from[i],tg[i],e);cur[4]=g;setPose(cur);
+  if(held){TCP.getWorldPosition(TV);held.position.copy(TV);held.position.y-=.0;held.rotation.y=J1.rotation.y}
+  if(t>=1){from=[...tg];
+   if(ev==='grab'){held=feed;held.userData.st='held';feed=null;setTimeout(()=>{feed=newPart()},600)}
+   if(ev==='toFix'){fix=held;held=null;fix.position.set(LS.x,LS.y+.02+PS*.3,LS.z);fix.rotation.y=0;laserDone=false}
+   if(ev==='laser'){laserT=0}
+   if(ev==='grabFix'){held=fix;fix=null}
+   if(ev==='toOut'){held.userData.st='out';held.position.set(2.2,yPick,CV.z);held=null;made++}
+   si=(si+1)%SEQ.length;st0=now;const nx=SEQ[si];if(nx[3]==='waitPart'&&!(feed&&feed.userData.st==='ready')||nx[3]==='waitLaser'&&!laserDone)hold=true}
+ }
+ function laser(dt,now){gan.position.z=L(gan.position.z,laserT>=0?LS.z:LS.z-.42,.08);
+  if(laserT<0){beamM.opacity=0;glow.intensity=0;head.position.x=L(head.position.x,0,.1);return}
+  laserT+=dt;const T=2.8,p=cl(laserT/T);
+  if(laserT<.35){beamM.opacity=0;return}
+  const q=cl((laserT-.35)/(T-.35)),row=Math.floor(q*7),u=(q*7)%1,dir=row%2?1-u:u;
+  head.position.x=LS.x-LS.x+(dir-.5)*PS*.6+LS.x-LS.x;head.position.x=(dir-.5)*PS*.6;head.position.z=0;
+  const hz=(row/6-.5)*PS*.6;gan.position.z=LS.z+hz;
+  const top=LS.y+.02+PS*.6,len=LS.y+.39-top;beam.scale.y=len;beam.position.y=top+len/2;
+  beamM.opacity=.65+Math.random()*.35;glow.position.set(LS.x+head.position.x,top+.02,gan.position.z);glow.intensity=.8+Math.random()*.9;
+  emit({x:LS.x+head.position.x,y:top,z:gan.position.z},3);
+  if(fix)fix.userData.mk.scale.x=Math.max(.001,q);
+  if(p>=1){laserT=-1;laserDone=true;beamM.opacity=0;glow.intensity=0}
+ }
+ function conveyor(dt){belT.offset.x-=dt*.9;
+  parts.forEach(p=>{const u=p.userData;if(u.st==='in'){p.position.x+=dt*.38;if(p.position.x>=1.15){p.position.x=1.15;u.st='ready'}}
+   if(u.st==='out'){p.position.x+=dt*.38;if(p.position.x>CV.x1-.08){p.position.y-=dt*1.5;p.position.x+=dt*.2;if(p.position.y<CV.y-.5){root.remove(p);u.st='gone'}}}});
+  for(let i=parts.length-1;i>=0;i--)if(parts[i].userData.st==='gone')parts.splice(i,1);
+  eye.material.color.setHex(feed&&feed.userData.st==='ready'?0xffb020:0x3ddc84)}
+
+ /* ---------- person rig ---------- */
+ const P=new THREE.Group();root.add(P);
+ const pelvis=new THREE.Group();P.add(pelvis);
+ pelvis.add(mesh(B(.32,.14,.21),suit,[0,0,0]));
+ const torso=new THREE.Group();torso.position.y=.02;pelvis.add(torso);
+ const body=mesh(C(.2,.165,.58,28),suit,[0,.31,0]);body.scale.z=.62;torso.add(body);
+ const vee=mesh(C(.065,0,.28,3),shirt,[0,.46,.09],false);vee.rotation.y=PI;vee.scale.z=.25;torso.add(vee);
+ torso.add(mesh(B(.034,.25,.012),tie,[0,.46,.112],false));torso.add(mesh(B(.048,.038,.014),tie,[0,.585,.11],false));
+ [-1,1].forEach(s=>{const lp=mesh(B(.055,.27,.012),suitD,[s*.068,.45,.106],false);lp.rotation.z=s*.32;torso.add(lp)});
+ torso.add(mesh(B(.05,.03,.01),shirt,[-.12,.49,.103],false));
+ [-1,1].forEach(s=>{const sp=mesh(Sp(.082,20,16),suit,[s*.185,.54,0]);sp.scale.set(1,.85,.8);torso.add(sp)});
+ torso.add(mesh(C(.055,.06,.1,16),skin,[0,.66,0]));torso.add(mesh(C(.067,.07,.05,16),shirt,[0,.62,0]));
+ const hd=new THREE.Group();hd.position.y=.82;torso.add(hd);
+ const face=mesh(Sp(.122,32,24),skin);face.scale.set(.88,1.1,.98);hd.add(face);
+ const beard=mesh(new THREE.SphereGeometry(.108,24,16,0,PI*2,PI*.45,PI*.55),hair,[0,-.035,.012]);beard.scale.set(.86,1.05,.95);hd.add(beard);
+ const hairT=mesh(new THREE.SphereGeometry(.127,28,18,0,PI*2,0,PI*.42),hair,[0,.035,-.005]);hairT.scale.set(.92,1,1.02);hd.add(hairT);
+ for(let i=0;i<16;i++){const a=i/16*PI*2,r=.054+((i*37)%7)/100;hd.add(mesh(Sp(.041,12,10),hair,[Math.cos(a)*r*.95,.112+((i*13)%5)/200,Math.sin(a)*r*.75+.025],false))}
+ hd.add(mesh(Sp(.048,12,10),hair,[0,.137,.06],false));
+ [-1,1].forEach(s=>{hd.add(mesh(Sp(.027,12,10),skin,[s*.109,0,-.005],false));hd.add(mesh(Sp(.011,10,8),M(0x0b0b0b,.3),[s*.041,.018,.109],false));const br=mesh(B(.038,.008,.01),hair,[s*.041,.044,.11],false);br.rotation.z=-s*.12;hd.add(br)});
+ {const n=mesh(new THREE.ConeGeometry(.017,.048,10),skin,[0,-.005,.119],false);n.rotation.x=PI/2;hd.add(n)}
+ const arm=s=>{const sh=new THREE.Group();sh.position.set(s*.2,.54,0);torso.add(sh);sh.add(mesh(C(.05,.054,.3,16),suit,[0,-.15,0]));
+  const el=new THREE.Group();el.position.y=-.3;sh.add(el);el.add(mesh(C(.042,.049,.27,16),suit,[0,-.135,0]));el.add(mesh(C(.044,.044,.03,14),shirt,[0,-.27,0]));
+  const h=mesh(Sp(.04,14,12),skin,[0,-.31,0]);h.scale.set(1,1.3,.65);el.add(h);
+  if(s<0){const w=mesh(new THREE.TorusGeometry(.046,.011,8,20),M(0xd9dde3,.2,1),[0,-.245,0]);w.rotation.x=PI/2;el.add(w)}return{sh,el}};
+ const aL=arm(-1),aR=arm(1);
+ const leg=s=>{const hp=new THREE.Group();hp.position.set(s*.095,-.03,0);pelvis.add(hp);hp.add(mesh(C(.07,.075,.45,16),suit,[0,-.225,0]));
+  const kn=new THREE.Group();kn.position.y=-.45;hp.add(kn);kn.add(mesh(C(.055,.064,.44,16),suit,[0,-.22,0]));kn.add(mesh(B(.09,.07,.25),shoe,[0,-.47,.06]));return{hp,kn}};
+ const lL=leg(-1),lR=leg(1);
+ const SEAT={x:WS.x,z:WS.z-.12},W1={x:-.22,z:-.12},HP={x:H.x-.42,z:H.z};
+ chair.position.set(0,0,-.12);
+
+ /* ---------- person timeline ---------- */
+ const path=[SEAT,W1,HP],plen=[0];for(let i=1;i<path.length;i++)plen.push(plen[i-1]+Math.hypot(path[i].x-path[i-1].x,path[i].z-path[i-1].z));
+ const PL=plen[plen.length-1],WT=PL/.85;
+ const at=d=>{d=cl(d,0,PL);for(let i=1;i<path.length;i++)if(d<=plen[i]){const u=(d-plen[i-1])/(plen[i]-plen[i-1]);return{x:L(path[i-1].x,path[i].x,u),z:L(path[i-1].z,path[i].z,u),dir:Math.atan2(path[i].x-path[i-1].x,path[i].z-path[i-1].z)}}return{...path[path.length-1],dir:0}};
+ const K=[['type',8],['stand',1],['walk',WT],['turn',.5],['panel',3.2],['turnB',.5],['back',WT],['turnS',.5],['sit',1]];
+ const TOT=K.reduce((a,k)=>a+k[1],0);
+ function person(T){let t=T%TOT,ph='type',u=0;for(const[k,d]of K){if(t<d){ph=k;u=t/d;break}t-=d}
+  let pos={x:SEAT.x,z:SEAT.z},stand=0,walk=0,dir=0,typing=false,pressing=false,lookR=false;
+  const w=T*7.2;
+  if(ph==='type'){typing=true;lookR=u>.45&&u<.62;dir=0}
+  else if(ph==='stand'){stand=sm(u);dir=0}
+  else if(ph==='walk'){stand=1;walk=1;const p=at(u*PL);pos=p;dir=p.dir}
+  else if(ph==='turn'){stand=1;pos=HP;dir=angL(at(PL-.01).dir,PI/2,sm(u))}
+  else if(ph==='panel'){stand=1;pos=HP;dir=PI/2;pressing=true;lookR=u>.55}
+  else if(ph==='turnB'){stand=1;pos=HP;dir=angL(PI/2,at(PL-.01).dir+PI,sm(u))}
+  else if(ph==='back'){stand=1;walk=1;const p=at((1-u)*PL);pos=p;dir=p.dir+PI}
+  else if(ph==='turnS'){stand=1;pos=SEAT;dir=angL(at(.01).dir+PI,0,sm(u))}
+  else if(ph==='sit'){stand=1-sm(u);dir=0}
+  P.position.set(pos.x,0,pos.z);P.rotation.y=dir;
+  chair.position.z=L(-.12,-.42,ph==='type'?0:ph==='stand'?sm(u):ph==='sit'?1-sm(u):1);
+  const sw=walk?Math.sin(w):0;
+  pelvis.position.y=L(.52,.95,stand)+(walk?Math.abs(Math.cos(w))*.025:0);
+  lL.hp.rotation.x=L(-PI/2,0,stand)+sw*.42;lR.hp.rotation.x=L(-PI/2,0,stand)-sw*.42;
+  lL.kn.rotation.x=L(PI/2,0,stand)+(walk?Math.max(0,-Math.sin(w+.6))*.75:0);lR.kn.rotation.x=L(PI/2,0,stand)+(walk?Math.max(0,Math.sin(w+.6))*.75:0);
+  torso.rotation.x=typing?.06:pressing?.04:0;
+  const tap=typing?Math.max(0,Math.sin(T*16))*.06:0,tap2=typing?Math.max(0,Math.sin(T*16+1.7))*.06:0;
+  const sit=1-stand;
+  aL.sh.rotation.x=L(L(0,-.35,sit),-.35,typing?1:0)-(walk?-sw*.35:0)+tap;aL.el.rotation.x=typing?-1.1:L(-.15,-1.1,sit);
+  aR.sh.rotation.x=typing?-.35+tap2:pressing?-1.05+Math.max(0,Math.sin(T*5))*.08:L(0,-.35,sit)-sw*.35;aR.el.rotation.x=typing?-1.1:pressing?-.55:L(-.15,-1.1,sit);
+  aL.sh.rotation.z=-.06;aR.sh.rotation.z=.06;
+  hd.rotation.y=L(hd.rotation.y,lookR?(ph==='panel'?-.9:.9):0,.06);hd.rotation.x=L(hd.rotation.x,typing&&!lookR?.2:0,.06);
+  return typing}
+
+ /* ---------- screens ---------- */
+ const CODE=['// cell_01.st  —  laser marking cell','PROGRAM CELL_01','  IF PartPresent AND NOT Busy THEN','    Robot.Pick(INFEED);','    Robot.Place(FIXTURE);','    Laser.Mark(JOB_ID := 7);','    Robot.Transfer(OUTFEED);','    Count := Count + 1;','  END_IF;','END_PROGRAM','','> download to PLC ....... OK','> cell state ............ RUN'];
+ const total=CODE.join('\n').length;let typed=0,lt=0;
+ function drawCode(n,blink){hx.clearRect(0,0,640,380);hx.fillStyle='rgba(12,22,34,.86)';hx.fillRect(0,0,640,380);hx.fillStyle='rgba(255,255,255,.06)';hx.fillRect(0,0,640,34);
+  hx.font='500 15px Inter,system-ui,sans-serif';hx.fillStyle='#cfd8e3';hx.fillText('cell_01.st — PLC editor',16,22);
+  let left=n,y=62;hx.font='16px "JetBrains Mono",monospace';
+  for(let i=0;i<CODE.length&&left>=0;i++){const ln=CODE[i],s=ln.slice(0,Math.max(0,left));left-=ln.length+1;
+   hx.fillStyle='rgba(207,216,227,.3)';hx.fillText(String(i+1).padStart(2,' '),14,y);
+   hx.fillStyle=ln.startsWith('//')?'#6f8396':ln.startsWith('>')?(ln.includes('RUN')?'#3ddc84':'#9fdcff'):/^\s*(PROGRAM|END_|IF|END_IF)/.test(ln)?'#8fc9ff':'#e6edf5';
+   hx.fillText(s,48,y);if(left<0&&blink){hx.fillStyle='#8fc9ff';hx.fillRect(50+hx.measureText(s).width,y-13,8,16)}y+=22}
+  ht.needsUpdate=true;
+  scX.fillStyle='#0d1520';scX.fillRect(0,0,256,160);for(let i=0;i<13;i++){scX.fillStyle=i%3?'#4b6a85':'#8fc9ff';scX.fillRect(10+(i%4)*6,8+i*11,30+((i*53)%150)*Math.min(1,n/total*1.3),4)}scT.needsUpdate=true}
+ function drawHMI(){hmX.fillStyle='#0d141d';hmX.fillRect(0,0,256,176);hmX.fillStyle='#16202c';hmX.fillRect(0,0,256,26);
+  hmX.font='600 12px Inter,sans-serif';hmX.fillStyle='#cfd8e3';hmX.fillText('CELL 01 · LASER MARKING',10,17);
+  hmX.fillStyle='#3ddc84';hmX.beginPath();hmX.arc(238,13,5,0,7);hmX.fill();
+  hmX.font='11px Inter,sans-serif';hmX.fillStyle='#8a95a3';['Parts produced','Cycle time','Availability'].forEach((t,i)=>hmX.fillText(t,10,52+i*40));
+  hmX.font='600 20px Inter,sans-serif';hmX.fillStyle='#e6edf5';hmX.fillText(String(made).padStart(4,'0'),10,72);hmX.fillText('9.6 s',10,112);hmX.fillText('98.2%',10,152);
+  hmX.fillStyle='#1c2836';hmX.fillRect(130,40,116,120);hmX.fillStyle='#8fc9ff';for(let i=0;i<8;i++){const h=30+((made*7+i*29)%70);hmX.fillRect(138+i*13,152-h,8,h)}hmT.needsUpdate=true}
+
+ /* ---------- camera ---------- */
+ let mx=0,my=0,vis=true;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting}).observe(cv);
+ const tgt=new THREE.Vector3(.75,.7,-.3);let base={p:new THREE.Vector3(),m:false};
+ function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;const m=innerWidth<=860;base.m=m;
+  if(m){base.p.set(5.0,4.4,10.4);cam.clearViewOffset()}else{base.p.set(4.9,4.0,9.6);cam.setViewOffset(w,h,-w*.23,h*.03,w,h)}
+  cam.position.copy(base.p);cam.lookAt(tgt);cam.updateProjectionMatrix()}
+ new ResizeObserver(size).observe(cv);size();
+
+ let last=performance.now(),hmiT=0,lastCyc=-1;
+ function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;if(!vis||document.hidden)return;
+  const T=now/1000;
+  robot(now,dt);laser(dt,now);conveyor(dt);stepSparks(dt);
+  const typing=person(T);
+  if(now-lt>45){lt=now;if(typing){typed=Math.min(total,typed+1+(Math.random()<.35?1:0))}else if(typed>=total&&!typing){} drawCode(typed,Math.floor(T*2.5)%2)}
+  const cyc=Math.floor(T/TOT);if(cyc!==lastCyc){lastCyc=cyc;typed=0}
+  hmiT+=dt;if(hmiT>.5){hmiT=0;drawHMI();if(cntEl)cntEl.textContent=String(made).padStart(4,'0')}
+  cam.position.set(base.p.x+mx*.6,base.p.y-my*.3,base.p.z);cam.lookAt(tgt);
+  R.render(S3,cam);
+ }
+ drawCode(0,0);drawHMI();requestAnimationFrame(frame);
+})();
+
+}
+</script>
+</body>
+</html>
